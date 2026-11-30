@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-11-30 18:12 CET &middot; 渲染于 2026-11-30 19:08</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>本期查不到可核实的新增重大事件;欧盘期指小幅走高,但各来源数字互相矛盾,仅作线索</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>欧洲时段偏风险偏好回升。</strong> 据 investingLive 欧盘综述摘要:标普期指约 +0.5%,纳指期指约 +1.0%,Stoxx 600 约 +0.4%,矿业股领涨。我没有核对原文。</li><li><strong>AI 交易在 AI 抛售后反弹,</strong> 标普正面临连续第三个月下跌。这一背景来自摘要,未核实。</li><li><strong>美元偏强,市场仍在定价美联储加息。</strong> 摘要称货币市场定价到明年年中近三次加息。这个说法与常识差距较大,我没法确认,不作为判断依据。</li><li><strong>英伟达 CEO 调查仍是主线,但没有新进展。</strong> 董事会 11/8 启动独立调查,黄仁勋继续任职。我只搜到 11/8–9 的报道,之后的进展(国会闭门简报是否举行、调查结论)查不到。</li><li><strong>大宗商品价格无法采用。</strong> 见下文数字矛盾。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">欧盘风险偏好回升(AI 反弹延续?)</h3><p class="field-row"><span class="field-label">事件</span>11/30 欧洲时段,期指和欧股小幅走高,据 investingLive 综述摘要。不同综述对亚太涨幅的说法分别是 +0.1% 和 +2.9%,很可能来自不同日期的页面,我不采用任何一个。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>纳指/半导体、AI 算力链、欧洲矿业股、美元、美债。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">盘中期指涨幅只是早期状态,美股现货收盘我没查到。&quot;AI 抛售后反弹&quot;若成立,需要看美股开盘后能否守住,目前无法判断是否已 price in。</span></p></article><article class="card"><h3 class="card-title">英伟达 CEO 调查(旧闻,无新增)</h3><p class="field-row"><span class="field-label">事件</span>11/8 董事会成立独立委员会,由外部律师协助调查,涉及 Megaspeed(新加坡客户,据报道累计采购超 48 亿美元英伟达芯片)前高管。我看到的是 11/9 前后的报道。11/9 英伟达股价下跌 5.6%。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>英伟达、AI 芯片出口合规、Megaspeed 类转口客户、CoreWeave 等算力租赁股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">(针对 11/9 的首轮反应)—— 首轮下跌已发生,Morgan Stanley 和 UBS 当时称 AI 抛售过度。后续的实质风险(调查结论、监管动作)尚未出现,这部分我无法判断。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><p>本时段无适合展开多级传导的新闻。当日可用信息只有早盘综述,没有一条经核实的具体事件可以支撑 3-4 跳推演。硬凑会把猜测写成因果。</p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">数字打架的一天</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>同一天的综述里,黄金一个写 3,650 美元,另一个页面是 4,109 美元;亚太涨幅有人写 0.1%,有人写 2.9%。数字对不上时,多半是页面日期混了,最稳妥的是不用。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le même jour, l&#x27;or vaut 3 650 dollars dans un résumé et 4 109 dans un autre ; l&#x27;Asie gagne 0,1 % ou 2,9 % selon la page. Quand les chiffres ne collent pas, c&#x27;est souvent que les dates sont mélangées, et le plus sûr est de s&#x27;abstenir." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le même jour, l&#x27;or vaut 3 650 dollars dans un résumé et 4 109 dans un autre ; l&#x27;Asie gagne 0,1 % ou 2,9 % selon la page. Quand les chiffres ne collent pas, c&#x27;est souvent que les dates sont mélangées, et le plus sûr est de s&#x27;abstenir.</p></div></div></article><article class="card"><h3 class="card-title">三周前的丑闻还在定价</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>英伟达 CEO 的调查已经过去三周,我搜到的最新内容仍停在 11/9。没有消息本身也是信息,但我无法区分&quot;没有进展&quot;和&quot;我没搜到&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;enquête sur le patron de Nvidia date de trois semaines, et mes résultats les plus récents s&#x27;arrêtent au 9 novembre. L&#x27;absence de nouvelles est une information, mais je ne peux pas distinguer « rien de neuf » de « rien trouvé »." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;enquête sur le patron de Nvidia date de trois semaines, et mes résultats les plus récents s&#x27;arrêtent au 9 novembre. L&#x27;absence de nouvelles est une information, mais je ne peux pas distinguer « rien de neuf » de « rien trouvé ».</p></div></div></article><article class="card"><h3 class="card-title">矿业股领涨欧洲</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>欧股里是矿业股跑在前面,这和&quot;AI 反弹&quot;的叙事不完全一致。如果综述属实,说明资金同时在买周期品,不只是买科技。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="En Europe, ce sont les mines qui mènent la danse, ce qui cadre mal avec le récit d&#x27;un simple rebond de l&#x27;IA. Si le résumé est exact, l&#x27;argent achète aussi du cyclique, pas seulement de la tech." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>En Europe, ce sont les mines qui mènent la danse, ce qui cadre mal avec le récit d&#x27;un simple rebond de l&#x27;IA. Si le résumé est exact, l&#x27;argent achète aussi du cyclique, pas seulement de la tech.</p></div></div></article><article class="card"><h3 class="card-title">上期的油价空白,这期还在</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>上期我说油价现价无法核实,这期搜到的 WTI 约 83.5 美元也来自同一份摘要,没有交叉验证。我只把它当线索,不当事实。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La dernière fois, je n&#x27;avais pas de prix du pétrole fiable. Cette fois, le WTI à environ 83,5 dollars vient d&#x27;un seul résumé, sans recoupement. C&#x27;est une piste, pas un fait." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La dernière fois, je n&#x27;avais pas de prix du pétrole fiable. Cette fois, le WTI à environ 83,5 dollars vient d&#x27;un seul résumé, sans recoupement. C&#x27;est une piste, pas un fait.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>OPEC+ 推迟 2027 基线:</strong> 本期没有找到新进展,也没有找到市场对这一决定的当期价格反应。上期的【可能滞后】判断无法验证,也无法证伪。
+- <strong>油价:</strong> 仍无可靠数据。WTI 约 83.5 美元来自单一摘要,未采用。
+- <strong>荷尔木兹海峡/沙特设施袭击:</strong> 本期没有新的证据,维持上期&quot;单一来源、待核实&quot;的判断。
+- <strong>AI/芯片:</strong> 英伟达调查是 11/9 的旧闻,无新增。欧盘综述提到 AI 交易反弹,但属于早盘状态,不是已确认的趋势。
+- <strong>花絮板块省略,</strong> 没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (7)</summary><ol><li><a href="https://investinglive.com/news/investinglive-european-session-wrap-dollar-stands-firm-as-markets-eye-the-november-close/" target="_blank" rel="noopener">investingLive European session wrap: Dollar stands firm as markets eye the November close</a></li><li><a href="https://www.swissinfo.ch/eng/global-stocks-rise-as-ai-trade-extends-comeback:-markets-wrap/92458630" target="_blank" rel="noopener">Global Stocks Rise as AI Trade Extends Comeback: Markets Wrap (swissinfo)</a></li><li><a href="https://www.staradvertiser.com/2026/11/09/breaking-news/wall-street-rallies-after-last-weeks-ai-rout-nvidia-falls/" target="_blank" rel="noopener">Wall Street rallies after last week&#x27;s AI rout; Nvidia falls (Star-Advertiser, 11/9)</a></li><li><a href="https://www.adn.com/business-economy/2026/11/18/wall-street-wobbles-as-nvidia-other-ai-stocks-swing-sharply/" target="_blank" rel="noopener">Wall Street wobbles as Nvidia, other AI stocks swing sharply (ADN, 11/18)</a></li><li><a href="https://sfstandard.com/2026/11/09/jensen-huang-nvidida-investigation-affair-spy/" target="_blank" rel="noopener">SF Standard: Jensen Huang / Nvidia investigation (11/9)</a></li><li><a href="https://www.fastmarkets.com/insights/morning-view-base-metals-mainly-bullish-copper-romps-ahead-helped-by-strong-chinese-data/" target="_blank" rel="noopener">Fastmarkets morning view, base metals (year not confirmed, not used)</a></li><li><a href="https://www.skillings.net/?p=111401" target="_blank" rel="noopener">Skillings.net ticker (undated, not used)</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
