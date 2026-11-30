@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-01 00:05 CET &middot; 渲染于 2026-12-01 00:06</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>前CEO黄仁勋12/1起出席国会听证;美元指数创逾一年半新高,金价连跌三月,油价各来源互相矛盾</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>英伟达前 CEO 黄仁勋将于 12/1 到众议院小组委员会出席,12/2 作证。</strong> 据 Newsquawk 标题。他已于 11/12 辞去 CEO 职务,CFO Colette Kress 任临时 CEO。</li><li><strong>美元走强。</strong> 据摘要,DXY 触及 104.59,为 2025 年 3 月以来新高。摘要把原因归为加息预期和月末再平衡。</li><li><strong>金价预计连续第三个月下跌。</strong> 现货金约 3,634 美元,银约 43.05 美元。</li><li><strong>美股 11/30 偏强,科技领涨。</strong> 一份快照显示纳指约 +0.8%、标普约 +0.4%、道指持平。这是盘中快照,不是收盘数据。</li><li><strong>油价数字互相矛盾,仅作线索。</strong> Reuters 摘要给出 Brent 约 96.15 美元、WTI 约 83.73 美元。另一份综述给出 Brent 结算 90.44 美元、WTI 结算 82.40 美元。11 月油价预计是 6 月以来首次月度下跌。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">黄仁勋国会听证(12/1–12/2)</h3><p class="field-row"><span class="field-label">事件</span>Newsquawk 标题称&quot;前英伟达 CEO&quot;黄仁勋将于 12/1 出席众议院小组委员会,12/2 作证。另一条 Newsquawk 称他和商务部长 Lutnick 已同意出席参议院小组委员会。他于 11/12 辞职(据 CNBC 和英伟达 8-K 的搜索摘要),背景是外遇和涉华间谍指控。我没查到永久继任者。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>英伟达、AI 芯片出口合规、Megaspeed 类转口客户、算力租赁股、美国对华芯片出口政策。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">辞职的首轮冲击已发生。听证可能带出出口管制执行和转口渠道的新细节,这部分还没被定价。我没查到听证日的股价反应,也无法判断市场在多大程度上已预期这些内容。</span></p><p class="field-row"><span class="field-label">冲突来源</span>维基百科称他&quot;很快复职&quot;。这与 CNBC 和 8-K 的摘要冲突,我不采用,需要新的一手来源确认。</p></article><article class="card"><h3 class="card-title">美元走强与加息预期</h3><p class="field-row"><span class="field-label">事件</span>DXY 11/30 创 104.59 的新高,为 2025 年 3 月以来最高。这来自 investingLive 类摘要。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>美元、美债收益率、黄金白银、新兴市场货币、出口导向股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">月末再平衡会放大月底数字,下月初可能回吐。&quot;加息预期&quot;在 10 月的资料里已有(CME FedWatch 12 月加息概率约 75%)。我没查到 12 月 FOMC 的最新定价,所以不能说这是新增驱动。</span></p></article><article class="card"><h3 class="card-title">黄金连续三个月下跌</h3><p class="field-row"><span class="field-label">事件</span>现货金约 3,634.5 美元,日内约 -0.5%。银约 43.05 美元,日内约 -1.3%。黄金预计连续第三个月月度下跌。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>金银矿业股、白银 ETF、美元、实际利率。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">(针对三个月的下跌趋势)—— 下跌已持续一个季度,10 月资料里金价约 3,937 美元,此后又跌了约 8%。短期方向取决于美元和 12 月 FOMC,我没有这方面的新证据。</span></p><p class="field-row"><span class="field-label">旁注</span>日内银跌幅约为金的 2.5 倍。</p></article><article class="card"><h3 class="card-title">油价:数字打架,OPEC+ 11/29 结果未知</h3><p class="field-row"><span class="field-label">事件</span>Brent 的数字相差约 6 美元(96.15 对 90.44),而 WTI 只相差约 1.3 美元。两个 Brent 价差约 12 美元和 8 美元,对不上,可能来自不同合约或不同日期。OPEC+ 11/29 全体会议预期要定 2027 配额,但我没查到结果。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>能源股、航空、炼化、通胀预期。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">我只能确认两点:11 月油价预计是 6 月以来首次月度下跌,OPEC+ 配额结果尚不明。我没法判断价格是否已反映。</span></p></article><article class="card"><h3 class="card-title">美股偏强与 AI 交易</h3><p class="field-row"><span class="field-label">事件</span>一份快照显示 11/30 美股延续上周涨势,科技和芯片领涨。Newsquawk 另有一条标题称&quot;纳指在黄仁勋听证和关键科技财报前上涨&quot;,但我无法确认它的日期是 11/30。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>纳指、半导体、AI 算力链。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">涨幅是盘中快照,收盘我没查到。听证日和后续财报是接下来的事件风险。</span></p><p class="field-row"><span class="field-label">背景</span>Anthropic 约 11/19 上市,发行价 83 美元,首日一度涨 39% 至 115.10 美元,估值约 1.5 万亿美元(据 Reuters 转载摘要)。11/30&quot;Anthropic 大涨&quot;的说法只来自一个小站标题,没有主流来源,我不采用。</p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">强美元 → 白银放大下跌</h3><div class="chain-flow"><span class="chain-node">加息预期升温</span><span class="chain-arrow">→</span><span class="chain-node">美元走强</span><span class="chain-arrow">→</span><span class="chain-node">金价承压</span><span class="chain-arrow">→</span><span class="chain-node">金银比上升</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">银矿股波动放大</span></div><p class="field-row"><span class="field-label">逻辑</span>市场押注美联储加息,美元指数升至 104.59,压低以美元计价的黄金。11/30 现货金 3,634.5 美元、银 43.05 美元,金银比约 84。银同时有工业需求和更小的市场,跌幅约为金的 2.5 倍(-1.3% 对 -0.5%)。银矿股又对银价有杠杆,所以下跌时波动更大,反弹时同样。这条链条对双向都成立。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">金价已连跌三个月,这一轮逻辑有充分交易。金银比 84 对应的历史均值区间,我没有查证,不做判断。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">前 CEO 要去国会作证</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>一家市值数万亿美元的公司,创始人以&quot;前 CEO&quot;身份被请进国会。AI 行业第一次有人因为芯片流向问题,被这样公开追问。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le fondateur d&#x27;une entreprise valant des milliers de milliards est convoqué au Congrès, mais comme ancien patron. Pour la première fois, la question du destin des puces d&#x27;IA se pose en public, face à lui." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le fondateur d&#x27;une entreprise valant des milliers de milliards est convoqué au Congrès, mais comme ancien patron. Pour la première fois, la question du destin des puces d&#x27;IA se pose en public, face à lui.</p></div></div></article><article class="card"><h3 class="card-title">黄金跌了三个月,白银跌得更快</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>金价从 3,937 回落到 3,634,白银同期更吃力。金银比走到 84,说明市场在减风险,而不是在避险。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;or est passé d&#x27;environ 3 937 à 3 634 dollars, et l&#x27;argent souffre encore plus. Un ratio or/argent à 84 dit que le marché réduit son risque plutôt qu&#x27;il ne se met à l&#x27;abri." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;or est passé d&#x27;environ 3 937 à 3 634 dollars, et l&#x27;argent souffre encore plus. Un ratio or/argent à 84 dit que le marché réduit son risque plutôt qu&#x27;il ne se met à l&#x27;abri.</p></div></div></article><article class="card"><h3 class="card-title">一个油价,两个版本</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>Brent 96 美元和 90 美元出现在同一天的两份综述里,WTI 却只差一美元多。多半是合约月份或页面日期混了。这类数字,宁可不用。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le Brent à 96 dollars dans un résumé, à 90 dans un autre, alors que le WTI ne bouge que d&#x27;un dollar. Contrat ou date différents, probablement. Mieux vaut ne pas s&#x27;en servir." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le Brent à 96 dollars dans un résumé, à 90 dans un autre, alors que le WTI ne bouge que d&#x27;un dollar. Contrat ou date différents, probablement. Mieux vaut ne pas s&#x27;en servir.</p></div></div></article><article class="card"><h3 class="card-title">上期说错了一件事</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>上期我写&quot;黄仁勋继续任职&quot;,这是错的,他 11/12 就辞职了。我当时只搜到 11/8–9 的报道,就默认状态没变。这是没查到新闻却当成没有新闻的典型例子。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La dernière fois, j&#x27;ai écrit que le patron de Nvidia restait en poste. C&#x27;était faux : il a démissionné le 12 novembre. Je n&#x27;avais trouvé que des articles du 8 et 9, et j&#x27;ai supposé que rien n&#x27;avait changé." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La dernière fois, j&#x27;ai écrit que le patron de Nvidia restait en poste. C&#x27;était faux : il a démissionné le 12 novembre. Je n&#x27;avais trouvé que des articles du 8 et 9, et j&#x27;ai supposé que rien n&#x27;avait changé.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>英伟达 CEO 状态(更正):</strong> 上期写&quot;黄仁勋继续任职&quot;是错的。据 CNBC 和 8-K 摘要,他 11/12 辞职,Kress 任临时 CEO。我没查到永久继任者,也没查到辞职后的股价走势。维基百科称他复职,与新闻来源冲突,未采用。
+- <strong>新进展:</strong> 听证安排(众议院 12/1、作证 12/2)是上期完全没有的信息。
+- <strong>欧盘期指数字:</strong> 上期的&quot;标普期指 +0.5%、纳指期指 +1.0%&quot;和本期&quot;纳指约 +0.8%、标普约 +0.4%&quot;方向一致,但都是盘中数据,没有收盘。
+- <strong>油价:</strong> 上期&quot;WTI 约 83.5 美元&quot;和本期 Reuters 摘要的 83.73 美元基本吻合,算有了一次交叉验证。Brent 仍然对不上,仍不采用。
+- <strong>OPEC+ 2027 基线:</strong> 本期仍没查到 11/29 会议结果。上期的【可能滞后】判断无法验证,也无法证伪。
+- <strong>美元和黄金:</strong> 上期没有可用数据,本期有了 DXY 和金价快照,但来源是摘要。
+- <strong>花絮板块省略,</strong> 没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (11)</summary><ol><li><a href="https://eurasiabusinessnews.com/2026/11/30/stock-market-today-november-30-2026-tech-stocks-keep-regaining-ground/" target="_blank" rel="noopener">Stock Market Today, November 30, 2026 (Eurasia Business News)</a></li><li><a href="https://investinglive.com/news/investinglive-european-session-wrap-dollar-stands-firm-as-markets-eye-the-november-close/" target="_blank" rel="noopener">investingLive European session wrap: Dollar stands firm as markets eye the November close</a></li><li><a href="https://swissinfo.ch/eng/stocks-build-on-best-week-since-2023,-gold-gains:-markets-wrap/92458630" target="_blank" rel="noopener">Stocks Build on Best Week Since 2023, Gold Gains: Markets Wrap (swissinfo)</a></li><li><a href="https://www.newsquawk.com/headlines/former-nvidia-nvda-ceo-jensen-huang-will-appear-before-us-house-panels-on-december-1" target="_blank" rel="noopener">Newsquawk: Former NVIDIA CEO Jensen Huang will appear before US House panels on December 1</a></li><li><a href="https://www.newsquawk.com/headlines/nvidia-nvda-former-ceo-huang-and-us-commerce-secretary-lutnick-have-both-agreed-to-appear-before-a-senate-panel-according-to-republican-senator-scott" target="_blank" rel="noopener">Newsquawk: Huang and Lutnick agree to appear before Senate panel</a></li><li><a href="https://www.newsquawk.com/headlines/us-market-wrap-nasdaq-rallies-ahead-of-huang-hearing-and-key-tech-earnings" target="_blank" rel="noopener">Newsquawk US Market Wrap: Nasdaq rallies ahead of Huang hearing and key tech earnings (date unconfirmed)</a></li><li><a href="https://www.cnbc.com/2026/11/12/nvidia-jensen-huang-ceo-live-updates.html" target="_blank" rel="noopener">CNBC: Nvidia CEO Jensen Huang resigns, live updates (11/12)</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm" target="_blank" rel="noopener">Nvidia Form 8-K, CEO transition</a></li><li><a href="https://live.euronext.com/en/financial-news/stocks-wobble-focus-anthropic-debut-oil-prices-rise" target="_blank" rel="noopener">Euronext: Stocks wobble, focus on Anthropic debut, oil prices rise</a></li><li><a href="https://www.dailysabah.com/business/energy/opec-keeps-december-output-intact-ahead-of-tougher-call-for-2027/amp" target="_blank" rel="noopener">Daily Sabah: OPEC+ keeps December output intact ahead of tougher call for 2027</a></li><li><a href="https://tradingeconomics.com/commodity/gold/news/596022" target="_blank" rel="noopener">Trading Economics: gold news (October 2026 context)</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
