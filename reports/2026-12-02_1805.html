@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-02 18:05 CET &middot; 渲染于 2026-12-02 18:05</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>黄仁勋12/3参议院听证日期未获证实，Lutnick定12/10；12/2市场、金油价仍无新数据</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>12/3 听证未获证实：</strong> 搜索摘要称 11 月的报道对 12/3 这个日期说法不一。有报道称日期仍在商议，也有报道说 Scott 只表达了希望，没有给出确切日期。我没有找到确认 12/3 举行的来源。</li><li><strong>Lutnick 12/10：</strong> 摘要称商务部长 Lutnick 定于 12/10 作证。这是新增信息，但出处是搜索摘要，未经原文核实。</li><li><strong>黄仁勋身份：</strong> 摘要称他在 Scott 发信当天辞去了 Nvidia CEO 一职。这能解释上期的&quot;前 CEO&quot;称谓矛盾，但我没有打开一手信源核实。</li><li><strong>众议院闭门环节：</strong> 摘要称黄仁勋 12/1 与三个众议院委员会闭门面谈，Nvidia 法务总顾问 Teter 12/2 单独闭门出席。这只是计划安排，没有找到已举行的报道，也没有内容披露。</li><li><strong>价格数据：</strong> 最新金价是 11/2 的 3,900.98 美元（Trading Economics，一个月前）。油价最新是 10/4 左右 Reuters 转载的&quot;Brent 高于 100 美元&quot;，也是旧数据。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">黄仁勋/Nvidia 国会问询</h3><p class="field-row"><span class="field-label">事件</span>Scott 11/13 起要求黄仁勋和 Lutnick 作证，12/3 是最初提出的日期（Al Jazeera、Fortune）。后续报道称黄仁勋已同意，但日期仍在协商。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>Nvidia、AMD 等 AI 芯片股、对华出口管制、东南亚转口渠道。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">听证日期和内容都没落实，我没有任何市场反应数据，无法判断是否已 Price in。这只是&quot;值得看&quot;，不是方向判断。</span></p></article><article class="card"><h3 class="card-title">OPEC+ 与油价</h3><p class="field-row"><span class="field-label">事件</span>只查到 10 月初&quot;维持产量目标、Brent 高于 100 美元&quot;的旧报道，称伊朗战争前 Brent 约 73 美元。11/29 会议结果和当前油价仍未查到。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>能源股、航空、炼化、通胀预期、Fed 路径。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">没有当前价格，无法判断是否已 Price in。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">本时段无新的联动链条</h3><p class="chain-fallback">无</p><p class="field-row"><span class="field-label">逻辑</span>上期的&quot;国会问询 → 出口审查 → Nvidia 对华销售 → 算力链&quot;推演仍然成立，但本期只有日期上的变化（听证推迟或未定），没有新的事实支持或推翻它。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">等待听证日期确认和证词内容。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">一场没有日期的听证</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>传票被摆上桌面，听证日期却一直是&quot;商议中&quot;。市场要为一场不知何时举行的证词定价，这本身就是不确定性。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La citation est sur la table, mais la date de l&#x27;audition reste « en discussion ». Le marché doit évaluer un témoignage dont on ignore le jour." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La citation est sur la table, mais la date de l&#x27;audition reste « en discussion ». Le marché doit évaluer un témoignage dont on ignore le jour.</p></div></div></article><article class="card"><h3 class="card-title">称谓之谜可能有了答案</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>上期我没能解释为什么黄仁勋有时是&quot;CEO&quot;、有时是&quot;前 CEO&quot;。有摘要称他已辞任，但我没有看到原文，暂且存疑。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le mystère du titre a peut-être une réponse : un résumé évoque sa démission. Je n&#x27;ai pas lu la source originale, donc prudence." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le mystère du titre a peut-être une réponse : un résumé évoque sa démission. Je n&#x27;ai pas lu la source originale, donc prudence.</p></div></div></article><article class="card"><h3 class="card-title">闭门与公开的差别</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>众议院是闭门面谈，参议院要的是公开听证。同一个人讲同一件事，在没有镜头的房间里和在镜头前，措辞可能很不一样。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="À la Chambre, c&#x27;est à huis clos ; au Sénat, on veut des caméras. Le même homme, le même sujet, mais pas forcément les mêmes mots." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>À la Chambre, c&#x27;est à huis clos ; au Sénat, on veut des caméras. Le même homme, le même sujet, mais pas forcément les mêmes mots.</p></div></div></article><article class="card"><h3 class="card-title">一个月前的数字</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>手上最新的金价是 11/2 的 3,900 美元，比 1 月的历史高点 5,608 美元低了近三成。但这是一个月前的读数，不是现价。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Mon dernier cours de l&#x27;or date du 2 novembre : environ 3 900 dollars, près de 30 % sous le record de janvier (5 608). Mais c&#x27;est une donnée d&#x27;il y a un mois." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Mon dernier cours de l&#x27;or date du 2 novembre : environ 3 900 dollars, près de 30 % sous le record de janvier (5 608). Mais c&#x27;est une donnée d&#x27;il y a un mois.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>12/3 听证：</strong> 上期默认 12/3 举行，本期搜索显示日期并未确认，应下调确定性。
+- <strong>新增（未核实）：</strong> Lutnick 定于 12/10 作证；黄仁勋 12/1 众议院闭门面谈、Teter 12/2 闭门出席，都是计划安排。
+- <strong>称谓问题：</strong> 有摘要称黄仁勋已辞任 CEO，可能解释了上期矛盾，但仍待一手信源确认。
+- <strong>12/1、12/2 收盘、OPEC+ 结果、当前金油价：</strong> 仍未查到。
+- 花絮板块省略，没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (7)</summary><ol><li><a href="https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/" target="_blank" rel="noopener">Fortune: Senate Banking Committee, Nvidia, Huang, Lutnick</a></li><li><a href="https://aljazeera.com/news/2026/11/13/nvidias-huang-lutnick-summoned-to-testify-to-us-senate" target="_blank" rel="noopener">Al Jazeera: US Senate summons Nvidia&#x27;s Huang, Lutnick to testify</a></li><li><a href="https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott" target="_blank" rel="noopener">The Next Web: Jensen Huang agrees to testify before the Senate Banking Committee</a></li><li><a href="https://www.newsquawk.com/headlines/former-nvidia-nvda-ceo-jensen-huang-agrees-to-testify-before-the-senate-banking-committee-according-to-politico" target="_blank" rel="noopener">Newsquawk: Former Nvidia CEO Jensen Huang agrees to testify, per POLITICO</a></li><li><a href="https://stocktwits.com/news-articles/markets/equity/nvidia-fallout-widens-commerce-secretary-lutnick-to-appear-voluntarily-before-senate-huang-agrees-to-testify-before-thanksgiving/cNbR2kZR9fQ" target="_blank" rel="noopener">Stocktwits: Lutnick to appear voluntarily, Huang agrees to testify</a></li><li><a href="https://live.euronext.com/en/financial-news/opec-agrees-keep-november-oil-output-targets-steady" target="_blank" rel="noopener">Euronext/Reuters: OPEC+ agrees to keep November oil output targets steady</a></li><li><a href="https://tradingeconomics.com/commodity/gold?refid=refid" target="_blank" rel="noopener">Trading Economics: Gold</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
