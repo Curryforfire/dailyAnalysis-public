@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-03 18:05 CET &middot; 渲染于 2026-12-03 18:05</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>黄仁勋12/3出席参议院听证，称Nvidia未违反出口法，但承认有系统商转运芯片</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>听证已举行：</strong> Boston Globe、CBS、OPB、Yahoo 都有 12/3 的直播页，黄仁勋出席了。上期&quot;他是否到场&quot;的疑问有了答案。</li><li><strong>核心证词：</strong> 据摘要，他被问是否认为 Nvidia 违反出口管制法时答&quot;no sir&quot;。他还称 Nvidia &quot;遵守了所有适用的出口管制和国家安全法律&quot;。</li><li><strong>承认一起转运：</strong> 他说他所知的一起个案，涉及某系统集成商的员工把装有 Nvidia 芯片的整机转运到中国。他没有点名该公司。他说 Megaspeed &quot;据我所知&quot;没有转运芯片。</li><li><strong>各方解读不同：</strong> CNBC 标题写&quot;议员称他承认芯片被转运&quot;，CBS 的框架是 Nvidia 守法。NewsLooks 称这不等于承认公司故意违规。</li><li><strong>缺口：</strong> 没有拿到听证后的 Nvidia 股价、12/3 美股收盘或 Brent 现价。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">黄仁勋/Nvidia 参议院银行委听证</h3><p class="field-row"><span class="field-label">事件</span>12/3 美东 10:00 开始的听证，约 16:00 CET，他是唯一证人。据摘要，他否认公司违法，承认有一起系统商员工转运整机的个案。议员还追问了他与一名涉嫌有中国情报背景人士的关系，他称没有向其提供敏感或机密信息，该说法见于 Yahoo 直播页标题。议员对他关于 Alice Huang 的说法表示怀疑。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>Nvidia、AMD 等 AI 芯片股，服务器整机商（Supermicro、Dell 一类，下游渠道是否被点名未核实），对华出口管制，东南亚转口渠道。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">我没有听证后的股价，无法判断市场怎么反应。证词的重点是&quot;承认个案、否认公司违规&quot;，后续可能转向针对渠道商的审查，或新的出口许可与核查要求。这是需要跟踪的事，不是方向判断。</span></p></article><article class="card"><h3 class="card-title">证词的日期核查（CNBC 稿）</h3><p class="field-row"><span class="field-label">事件</span>CNBC 那篇&quot;议员称黄仁勋承认芯片被转运&quot;的网址日期是 12/2，早于听证。稿中引用的是 Meeks 议员，他是众议员，而这是参议院听证。它可能指此前的众议院闭门会面，也可能是日期标注不一致。我没打开原文，所以&quot;no sir&quot;和&quot;承认转运&quot;的具体出处我无法逐句归到这场听证。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>同上。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">标题式的&quot;承认&quot;与实际措辞之间有落差，各方框架不同。在拿到原文或文字记录前，不要把&quot;承认转运&quot;当成对公司的定性。</span></p></article><article class="card"><h3 class="card-title">OPEC+ 与油价（无新增）</h3><p class="field-row"><span class="field-label">事件</span>本时段没有新的实质进展。Brent 最后一个带日期的读数仍是 11/4 的 102.91 美元（Trading Economics）。还有一个 10/29 的 115.40 美元，更早。其余页面无日期，不采用。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>能源股、航空、通胀预期。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">缺现价，只能说 2027 年配额悬而未决这个变量还在。</span></p></article><article class="card"><h3 class="card-title">市场背景（12/1 起）</h3><p class="field-row"><span class="field-label">事件</span>据摘要，12/1 美股高开，三大指数续涨，VIX 收于 20 以下，为 11/13 以来首次。美元接近 20 个月高位，交易员加码押注下周美联储加息，黄金因此走低。另一篇称 Nvidia 等 AI 股在近期下跌后反弹，但日期只是推断，不能确认。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>美元、黄金、成长股估值、利率敏感板块。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">&quot;押注下周加息&quot;只来自一条摘要，我没有看到 CME 利率期货数据。如果属实，下周议息会前的定价还在变化中。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">转运个案 → 渠道审查</h3><div class="chain-flow"><span class="chain-node">转运个案被承认</span><span class="chain-arrow">→</span><span class="chain-node">系统商被审查</span><span class="chain-arrow">→</span><span class="chain-node">出口核查加严</span><span class="chain-arrow">→</span><span class="chain-node">对华销售受限</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">算力链盈利预期</span></div><p class="field-row"><span class="field-label">逻辑</span>他承认的是系统商员工转运整机，这把监管焦点从芯片厂转到下游整机商和经销渠道。如果议员或商务部据此要求更严的最终用户核查，整机商的合规成本和订单节奏会先受影响。Nvidia 对华销售和东南亚渠道的预期随后才会被重估。这条链每一跳都还只是推演，没有出现具体的监管动作。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">听证只是信息，政策动作尚未出现，也没有股价数据支持&quot;已反映&quot;的判断。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">&quot;承认&quot;两个字的分量</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>同一场听证，一家媒体写&quot;他承认芯片被转运&quot;，另一家写&quot;他否认公司违法&quot;。两句话可能都对，差别在于是谁的芯片、谁的手。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Même audition, deux titres : « il admet des détournements de puces » et « il nie toute infraction ». Les deux peuvent être vrais, tout dépend de qui a détourné quoi." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Même audition, deux titres : « il admet des détournements de puces » et « il nie toute infraction ». Les deux peuvent être vrais, tout dépend de qui a détourné quoi.</p></div></div></article><article class="card"><h3 class="card-title">一个没点名的系统商</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>黄仁勋讲了一个转运的故事，却没说主角是谁。听证室里最安静的，大概是那家系统商的法务部。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Huang a raconté une histoire de détournement sans nommer le héros. Le service juridique de cet intégrateur doit être très attentif ce soir." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Huang a raconté une histoire de détournement sans nommer le héros. Le service juridique de cet intégrateur doit être très attentif ce soir.</p></div></div></article><article class="card"><h3 class="card-title">标题和网址差一天</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>那篇&quot;他承认了&quot;的 CNBC 稿，网址日期是听证前一天，里面引的还是众议员。标题抢跑的时候，日期是最后一道防线。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;article « il a admis » porte l&#x27;URL de la veille et cite un élu de la Chambre, pas un sénateur. Quand le titre court plus vite que les faits, la date reste le dernier garde-fou." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;article « il a admis » porte l&#x27;URL de la veille et cite un élu de la Chambre, pas un sénateur. Quand le titre court plus vite que les faits, la date reste le dernier garde-fou.</p></div></div></article><article class="card"><h3 class="card-title">加息押注下的黄金</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>美元在 20 个月高位，加息押注升温，黄金被压着。避险资产在利率面前，也得让路。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Dollar au plus haut depuis 20 mois, paris sur une hausse des taux : l&#x27;or plie. Même la valeur refuge doit céder le pas face aux taux." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Dollar au plus haut depuis 20 mois, paris sur une hausse des taux : l&#x27;or plie. Même la valeur refuge doit céder le pas face aux taux.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>听证：</strong> 上期的&quot;是否出席&quot;已有答案，他到场并作证。摘要显示他否认违规、承认一起转运个案。我没有拿到文字记录，具体措辞以原文为准。
+- <strong>未解决的冲突：</strong> 上期的&quot;前 CEO&quot;之争有新线索。Warren 办公室有一篇《Statement on NVIDIA CEO Jensen Huang&#x27;s Resignation》，一篇摘要称他在 Scott 发信同日辞去了首席执行官职务。我没有打开原文，也不知道他现在的职务，所以他的头衔仍未核实。
+- <strong>上期预测：</strong> 上期说&quot;出席与否和证词都是增量信息&quot;，现在证词出来了。但没有股价数据，无法判断市场反应，这一点仍然缺失。
+- <strong>油价：</strong> 没有新的带日期读数，11/4 的 102.91 美元仍是最后一个有日期的数字。
+- 花絮板块省略，没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (9)</summary><ol><li><a href="https://www.bostonglobe.com/2026/12/03/nation/nvidia-jensen-huang-senate-hearing-live-updates/" target="_blank" rel="noopener">Boston Globe: Senators grill Nvidia CEO Jensen Huang (live updates)</a></li><li><a href="https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/" target="_blank" rel="noopener">CBS News: Huang testifies at Senate hearing</a></li><li><a href="https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html" target="_blank" rel="noopener">CNBC: Huang admitted Nvidia chips had been diverted to China, lawmakers say</a></li><li><a href="https://www.yahoo.com/news/politics/live/nvidia-ceo-jensen-huang-says-he-did-not-give-sensitive-or-confidential-information-to-alleged-chinese-spy-as-he-faces-questions-from-congress--follow-live-updates-143451891.html" target="_blank" rel="noopener">Yahoo: Huang faces national security questions, live updates</a></li><li><a href="https://www.newslooks.com/huang-concedes-chip-diversions-at-senate-hearing-denies-intentional-wrongdoing/" target="_blank" rel="noopener">NewsLooks: Huang concedes chip diversions, denies intentional wrongdoing</a></li><li><a href="https://www.zeebiz.com/world/news-jensen-huang-news-nvidia-ceo-denies-chip-diversion-in-senate-hearing-highlights-406415" target="_blank" rel="noopener">Zeebiz: Huang denies chip diversion in Senate hearing</a></li><li><a href="https://www.banking.senate.gov/newsroom/minority/senator-warren-statement-on-nvidia-ceo-jensen-huangs-resignation" target="_blank" rel="noopener">Senate Banking Minority: Warren statement on Huang&#x27;s resignation</a></li><li><a href="https://tradingeconomics.com/commodity/brent-crude-oil" target="_blank" rel="noopener">Trading Economics: Brent crude oil</a></li><li><a href="https://finviz.com/news/428862/tech-rally-drives-dow-to-6th-straight-win" target="_blank" rel="noopener">Finviz: Tech rally drives Dow to 6th straight win</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
