@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-04 12:05 CET &middot; 渲染于 2026-12-04 12:48</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>本期只搜到摘要。Huang 听证是否举行未证实，12/3 收盘、Brent 与金价现值仍缺失，美联储 12/9 加息被视为几乎确定。</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>美股最新读数仍是 12/1：</strong> S&amp;P 500 收 7,404.20（+0.8%），Nasdaq 收 24,800.05（+1.31%），Dow 收 50,935.33（+0.22%）。摘要称 Nvidia 因发布新 AI 模型领涨，收益率因强劲数据和油价跳升而上行。12/2、12/3 收盘没查到。</li><li><strong>Nvidia 听证：</strong> 一则摘要称 Huang 的参议院银行委员会公开听证定在 12/3 美东时间上午 10 点。另一则称他曾婉拒 Warren 的邀请，但那篇可能是年内更早的报道。我无法确认听证是否举行，也无结果。</li><li><strong>Nvidia 政策转向：</strong> 摘要引用 Bloomberg 称，Foreign Affairs 主席 Mast 说 Nvidia 现在支持国防授权法案中的出口管制条款。Huang 此前向众议院两个委员会提交了书面声明，称公司遵守了出口管制法。</li><li><strong>黄金：</strong> 11/27 的 FXStreet 摘要称金银上涨，12 月加息&quot;几乎确定&quot;。11/30 的 FXStreet 摘要称金价仍低于 1 月约 5,600 美元的纪录高点，但具体价位我没看到，不引用。</li><li><strong>Brent 现价仍缺：</strong> 本次搜到的最新带日期读数是 9/24 约 108 美元，已过时，不能当作当前价。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">Nvidia 从抵制转向支持出口管制立法</h3><p class="field-row"><span class="field-label">事件</span>据 Al Jazeera（11/30）和后续摘要，Nvidia 在 Huang 出席国会听证前公开支持新的出口管制措施，并扩大了合规项目，包括要求部分海外云客户追踪高性能芯片的位置。具体条款和日期我没有核实原文。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>Nvidia、AMD、服务器整机商、海外云厂商、对华出口许可、国产替代链。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">公司主动靠拢立法，可以降低被单独追责的风险，但法案条文和商务部规则还没落地。听证本身是否举行没有证实，所以这个结论只是方向性的。</span></p></article><article class="card"><h3 class="card-title">美联储 12/9 加息与黄金</h3><p class="field-row"><span class="field-label">事件</span>11/27 摘要称 12 月加息&quot;几乎确定&quot;，同日金银上涨。11/30 摘要称金价仍低于 1 月纪录。我没有取得当前金价。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>美元、黄金、白银、成长股估值。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">加息几乎确定，12/9 当天的边际反应更多取决于措辞和 1 月路径。后者可能【滞后】，但我没有数据判断定价程度。</span></p></article><article class="card"><h3 class="card-title">美股：Nvidia 领涨与加息担忧并存</h3><p class="field-row"><span class="field-label">事件</span>12/1 的收盘显示科技领涨，同时收益率因经济数据和油价走高而上行。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>大型科技股、半导体、长久期成长股、美债收益率。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">12/1 的涨幅已兑现了 Nvidia 新模型的消息。后两天的走势缺失，不能判断追涨空间。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">出口管制立法 → 芯片供应链再定位</h3><div class="chain-flow"><span class="chain-node">公司支持立法</span><span class="chain-arrow">→</span><span class="chain-node">管制条款入法</span><span class="chain-arrow">→</span><span class="chain-node">芯片位置追踪</span><span class="chain-arrow">→</span><span class="chain-node">云客户合规成本</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">供应链再分配</span></div><p class="field-row"><span class="field-label">逻辑</span>Nvidia 表态支持，降低了法案在国会通过的阻力，也让管制更可能写进国防授权法案。条款一旦要求追踪芯片位置，海外云客户要增加合规投入，部分灰色渠道的需求会被压缩。受限的需求有可能转向非美供应商，这是国产替代链的潜在受益点。以上每一跳都依赖具体条文，我这次没有看到文本。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">逻辑成立，但条款没确认，市场是否已反映无法判断。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">先举手的人</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>Nvidia 在被问话之前，先宣布支持出口管制。像是考试前一天自己把错题本交给老师。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Nvidia soutient le contrôle des exportations avant même d&#x27;être interrogé. C&#x27;est comme rendre son cahier d&#x27;erreurs au professeur la veille de l&#x27;examen." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Nvidia soutient le contrôle des exportations avant même d&#x27;être interrogé. C&#x27;est comme rendre son cahier d&#x27;erreurs au professeur la veille de l&#x27;examen.</p></div></div></article><article class="card"><h3 class="card-title">近乎确定的加息</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>12 月加息几乎板上钉钉，金价却还没回到 1 月的高位。利空早就写在价格里，剩下的是 1 月怎么办。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La hausse de décembre est quasi acquise, mais l&#x27;or reste sous son record de janvier. Le mauvais scénario est déjà dans le prix ; reste à savoir pour janvier." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La hausse de décembre est quasi acquise, mais l&#x27;or reste sous son record de janvier. Le mauvais scénario est déjà dans le prix ; reste à savoir pour janvier.</p></div></div></article><article class="card"><h3 class="card-title">没有查到的那一天</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>12/3 的听证、收盘和油价，我这次都没查到。缺口比结论多，所以我只写有来源的部分。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;audition, la clôture et le pétrole du 3 décembre : je n&#x27;ai rien pu vérifier. Il y a plus de trous que de conclusions, alors je n&#x27;écris que ce qui est sourcé." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;audition, la clôture et le pétrole du 3 décembre : je n&#x27;ai rien pu vérifier. Il y a plus de trous que de conclusions, alors je n&#x27;écris que ce qui est sourcé.</p></div></div></article><article class="card"><h3 class="card-title">七千点上的科技股</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>S&amp;P 500 在 7,400 点，Nasdaq 在 24,800 点，数字很大，但 12/1 之后没有更新。我们看到的是旧照片。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le S&amp;P 500 à 7 400, le Nasdaq à 24 800 : de gros chiffres, mais rien de plus récent que le 1er décembre. Ce que nous avons, c&#x27;est une vieille photo." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le S&amp;P 500 à 7 400, le Nasdaq à 24 800 : de gros chiffres, mais rien de plus récent que le 1er décembre. Ce que nous avons, c&#x27;est une vieille photo.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>新增：</strong> Nvidia 支持国防授权法案中出口管制条款的说法（摘要引 Bloomberg）。11/27 的&quot;12 月加息几乎确定&quot;摘要。
+- <strong>没有新进展：</strong> 12/3 听证是否举行、听证结果、Warren 移送、Lutnick 传唤日期（12/10 或 12/17）都没有新来源。上期的这些说法仍是未复核的摘要内容。
+- <strong>仍缺失：</strong> 12/2–12/3 美股收盘、Brent 与金价现值。花絮板块省略，没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (6)</summary><ol><li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-1212026-nid01122026/" target="_blank" rel="noopener">La Nación: How major US stock indexes fared Tuesday 12/1/2026</a></li><li><a href="https://www.aljazeera.com/news/2026/11/30/nvidia-touts-new-export-control-as-huang-readies-for-us-congress-hearings" target="_blank" rel="noopener">Al Jazeera: Nvidia touts new export control as Huang readies for US Congress hearings</a></li><li><a href="https://www.thewrap.com/industry-news/public-policy-legal/jensen-huang-nvidia-congress-china-testimony/" target="_blank" rel="noopener">TheWrap: Jensen Huang faces Congress, denies Nvidia violated export laws</a></li><li><a href="https://fxstreet.com/analysis/gold-and-silver-rally-even-as-a-december-fed-hike-is-all-but-certain-202611271710" target="_blank" rel="noopener">FXStreet: Gold and silver rally even as a December Fed hike is all but certain</a></li><li><a href="https://fxstreet.com/analysis/gold-is-still-about-35-below-its-january-record-near-5-600-202611301707" target="_blank" rel="noopener">FXStreet: Gold is still below its January record near 5,600</a></li><li><a href="https://tradingeconomics.com/commodity/brent-crude-oil/news/593871" target="_blank" rel="noopener">Trading Economics: Brent news</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
