@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-06 18:17 CET &middot; 渲染于 2026-12-06 18:18</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>英伟达10-Q或因黄仁勋调查延迟,周三Fed料加息,AI股承压待周一</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>英伟达延迟申报的原因有了新说法:</strong> 最早由Semafor报道(12/4),TechCrunch称英伟达向UBS分析师表示,延迟与是否要在10-Q里披露对黄仁勋的调查有关。上期认为&quot;单一来源传闻&quot;的说法需要升级。</li><li><strong>AI抛售还有另一个导火索:</strong> WSJ周四深夜报道,OpenAI 11月底年化收入约500亿美元,&quot;收入撑不起开支&quot;的担忧再度被讨论。黄仁勋12/3前后还在参议院就出口管制作证。</li><li><strong>非农细节:</strong> 11月-6,000,预期约+86,000,前值为+165,000。9月和10月合计下修78,000。10月PCE年率为五个月高位。</li><li><strong>12/9 FOMC:</strong> Reuters周前展望称美联储周三料加息,主席是Warsh。此前10月按兵不动,利率区间3.75%-4%,9月曾加息。Morningstar首席经济学家认为,弱数据基本排除了加息50bp。有分析师认为,弱数据主要打击的是1月加息预期。</li><li><strong>金价读数互相冲突:</strong> 12/4的数据有Bursa Malaysia期货收3,644.5美元,RTT现货称约3,697美元。这与上期&quot;Kitco约4,500&quot;的更正矛盾。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">英伟达10-Q延迟申报(12/4,Semafor首发,TechCrunch等跟进)</h3><p class="field-row"><span class="field-label">事件</span>12/4是提交期限。股价午盘约-7.7%,报138.94美元。据TechCrunch,英伟达称延迟与是否披露对黄仁勋的调查有关。CFO Kress此前也说过需要&quot;额外尽职调查&quot;。我没找到英伟达官方声明,也没确认是否已补交。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>英伟达、AI服务器与光模块链、台积电、HBM、公司治理和监管风险敏感的大型科技股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">原因不再只是孤立传闻,但&quot;调查内容是什么&quot;仍然未知。周一开盘前若有补交或澄清,价格会一次性重新定价。上期标的【情绪博弈】成分下降,不确定性本身仍在。</span></p><p class="field-row"><span class="field-label">来源强度</span>IBTimes、Finimize、Motley Fool、investinglive为二线;TechCrunch为较强来源。</p></article><article class="card"><h3 class="card-title">OpenAI收入与AI资本开支担忧</h3><p class="field-row"><span class="field-label">事件</span>WSJ称OpenAI 11月底年化收入约500亿美元。Reuters周前展望称AI股大跌拖累指数,市场仍然&quot;很脆弱&quot;。11月另有报道称民主党中期选举获胜,引发对数据中心建设放缓的担忧。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>甲骨文、CoreWeave、博通、AMD、数据中心电力与地产。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">(收入增长本身)/【可能滞后】(融资链条)—— 500亿年化收入是正面数据,但市场反应是&quot;仍不够覆盖开支&quot;,说明关注点已转向回报率。我没读到WSJ原文,这个数字只是二手转述。</span></p></article><article class="card"><h3 class="card-title">FOMC前夜:加息已定价,看措辞</h3><p class="field-row"><span class="field-label">事件</span>Reuters展望称,周三会议将公布新的经济预测,市场关注Warsh的记者会,以及2027年是否继续加息。下周还有11月CPI。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>美债收益率、美元、银行与小盘股、黄金、加密资产。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">12月加息已被定价,但在就业转负的背景下,点阵图和Warsh的口径会决定2027年路径。这一步市场尚未走完。</span></p></article><article class="card"><h3 class="card-title">黄金与加密资产</h3><p class="field-row"><span class="field-label">事件</span>Reuters(经NST转载)称金价因美联储预期转软和加密货币抛售升至两周高点。数据口径见上。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>金银比、矿业股、加密资产。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">价格来源冲突,我无法确认水平。加密抛售与黄金上涨同日出现,可能是避险轮动,但只有单一来源描述。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">链条一:监管披露不确定 → AI资本开支</h3><div class="chain-flow"><span class="chain-node">申报延迟</span><span class="chain-arrow">→</span><span class="chain-node">机构减仓</span><span class="chain-arrow">→</span><span class="chain-node">云厂商订单预期</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">融资成本</span></div><p class="field-row"><span class="field-label">逻辑</span>英伟达若披露调查细节,机构投资者可能因治理风险降低仓位。龙头股下跌拖累整个AI指数,CoreWeave、甲骨文这类靠举债扩张的公司融资更贵。它们收缩下单,又回到英伟达的订单预期。加息周期放大了最后一环。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">价格已反映第一环,订单和融资的变化要到下季度财报才能确认。这是逻辑推演,没有找到具体的融资事件。</span></p></article><article class="card" style="--accent-light:#eb6834;--accent-dark:#d95926"><h3 class="card-title">链条二:弱就业 → 2027加息路径</h3><div class="chain-flow"><span class="chain-node">非农转负</span><span class="chain-arrow">→</span><span class="chain-node">12月照加</span><span class="chain-arrow">→</span><span class="chain-node">1月加息预期降温</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">美元与黄金</span></div><p class="field-row"><span class="field-label">逻辑</span>数据转弱,通胀(PCE五个月高位)仍迫使美联储12月出手。市场已把弱数据反映在1月预期上。若Warsh暗示周期接近尾声,实际利率下降,黄金受益。若措辞偏鹰,就业转负加高利率会加重股市压力。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">推演依赖周三措辞和下周CPI,目前没有验证。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">一份报告,两种故事</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>英伟达延迟申报,上期还只是传闻,现在连公司自己都对分析师给了理由,而且和黄仁勋的调查有关。传闻升级成&quot;有名目的不确定性&quot;,这类股价通常更难一天消化。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le retard de dépôt de Nvidia n&#x27;est plus une simple rumeur : l&#x27;entreprise aurait elle-même donné une explication liée à l&#x27;enquête visant Jensen Huang. Une incertitude qui a un nom est plus difficile à digérer en une séance." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le retard de dépôt de Nvidia n&#x27;est plus une simple rumeur : l&#x27;entreprise aurait elle-même donné une explication liée à l&#x27;enquête visant Jensen Huang. Une incertitude qui a un nom est plus difficile à digérer en une séance.</p></div></div></article><article class="card"><h3 class="card-title">500亿美元也不够</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>OpenAI年化收入约500亿美元,放几年前是天文数字。但市场问的是&quot;够不够还账&quot;,而不是&quot;涨得快不快&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Cinquante milliards de dollars de revenus annualisés, c&#x27;était inimaginable il y a peu. Mais le marché ne demande plus si ça croît vite, seulement si ça suffit à rembourser la note." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Cinquante milliards de dollars de revenus annualisés, c&#x27;était inimaginable il y a peu. Mais le marché ne demande plus si ça croît vite, seulement si ça suffit à rembourser la note.</p></div></div></article><article class="card"><h3 class="card-title">坏数据,没改变决定</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>就业少了6,000个,加息照旧,只是力度被排除了加大。数据能改变&quot;多快&quot;,改不了&quot;做不做&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;emploi recule de 6 000 postes, la hausse de taux reste à l&#x27;ordre du jour ; seule l&#x27;idée d&#x27;un coup de 50 points de base disparaît. Les mauvais chiffres changent le rythme, pas la décision." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;emploi recule de 6 000 postes, la hausse de taux reste à l&#x27;ordre du jour ; seule l&#x27;idée d&#x27;un coup de 50 points de base disparaît. Les mauvais chiffres changent le rythme, pas la décision.</p></div></div></article><article class="card"><h3 class="card-title">连我自己的更正也要复核</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>上期用Kitco 8月的4,500更正了金价,但12/4多个读数在3,650-3,700。我用了8月数据去校正12月数据,时间错位了。下次引用价格要用同一天的来源。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La dernière fois, j&#x27;ai corrigé le prix de l&#x27;or avec un chiffre d&#x27;août, alors que les relevés du 4 décembre tournent autour de 3 650-3 700 $. Je comparais des dates différentes ; la correction elle-même était à vérifier." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La dernière fois, j&#x27;ai corrigé le prix de l&#x27;or avec un chiffre d&#x27;août, alors que les relevés du 4 décembre tournent autour de 3 650-3 700 $. Je comparais des dates différentes ; la correction elle-même était à vérifier.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>升级:</strong> 英伟达申报延迟现在有了TechCrunch转述的公司解释(与对黄仁勋的调查相关),不再只是单一来源传闻。仍未确认是否已补交。
+- <strong>新增:</strong> OpenAI年化收入约500亿美元(WSJ转述)、黄仁勋参议院作证、Warsh为美联储主席、非农前值165,000(上期写144,000,以本期来源为准)、9-10月合计下修78,000。
+- <strong>被修正:</strong> 上期对金价的&quot;更正&quot;本身很可能有误。12/4的读数约3,650-3,700,但口径不一(期货与现货),仍未核实。
+- <strong>没有变化:</strong> 周末休市,没有新的价格数据。Brent仍是12/4早盘约91.45美元的盘中读数,不是收盘。
+- <strong>仍未验证:</strong> 英伟达是否已补交、官方收盘点位、12/4金价与油价收盘、FedWatch最新概率。
+- <strong>下一步值得看:</strong> 12/7周一开盘、英伟达是否发声明、下周CPI、12/9 FOMC。
+- 花絮板块省略,本时段没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (11)</summary><ol><li><a href="https://www.ibtimes.com/nvidia-stock-falls-after-possible-sec-filing-delay-3810517" target="_blank" rel="noopener">IBTimes: Nvidia stock falls after possible SEC filing delay</a></li><li><a href="https://www.ibtimes.com/nvidia-10q-filing-delay-disclosure-concerns-3810532" target="_blank" rel="noopener">IBTimes: Nvidia 10-Q filing delay disclosure concerns</a></li><li><a href="https://finimize.com/content/nvidia-may-miss-its-sec-filing-deadline" target="_blank" rel="noopener">Finimize: Nvidia may miss its SEC filing deadline</a></li><li><a href="https://www.fool.com/investing/2026/12/04/why-nvidia-just-dropped-again/" target="_blank" rel="noopener">Motley Fool: Why Nvidia Stock Just Dropped Again (12/4)</a></li><li><a href="https://investinglive.com/stocks/nvidia-shares-tumble-on-a-report-they-will-delay-10-q-filing/" target="_blank" rel="noopener">investinglive: Nvidia shares tumble on a report they will delay 10-Q filing</a></li><li><a href="https://www.ibtimes.com.au/nvidia-shares-fall-expected-sec-filing-delay-1879819" target="_blank" rel="noopener">IBTimes AU: Nvidia stock plunges nearly 8% on report of delayed SEC filing</a></li><li><a href="https://abcnews.com/Business/weak-jobs-report-interest-rates-experts-weigh/story?id=138665075" target="_blank" rel="noopener">ABC News: What does the weak jobs report mean for interest rates?</a></li><li><a href="https://www.kitco.com/news/off-the-wire/2026-12-04/wall-st-week-ahead-fed-interest-rate-outlook-set-test-us-stock-markets" target="_blank" rel="noopener">Kitco (Reuters): Wall St Week Ahead, Fed interest rate outlook set to test US stock market&#x27;s rebound</a></li><li><a href="https://www.cmcmarkets.com/en-gb/news-and-analysis/the-week-ahead-fed-meeting-us-cpi-broadcom-earnings" target="_blank" rel="noopener">CMC Markets: The week ahead, Fed meeting, US CPI, Broadcom earnings</a></li><li><a href="https://www.nst.com.my/amp/business/economy/2026/12/1591944/gold-rallies-over-2-week-high-softer-fed-rate-outlook-crypto-sell" target="_blank" rel="noopener">NST (Reuters): Gold rallies to over 2-week high on softer Fed rate outlook, crypto sell-off</a></li><li><a href="https://www.nationthailand.com/news/world/40074244" target="_blank" rel="noopener">Nation Thailand: Brent falls 2.5% on Dec 3 as US oil output hits a record</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
