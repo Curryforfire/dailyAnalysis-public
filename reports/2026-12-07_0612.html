@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-07 06:12 CET &middot; 渲染于 2026-12-07 06:23</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>本时段无新增实质进展:英伟达延迟10-Q的内控缺陷仍是焦点,12/9截止日与FOMC同日,周一开盘待定价</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>英伟达内控缺陷:</strong> 搜索结果与上期一致,没有12/4之后的新消息。10-Q的补交期限是12/9(周三)。</li><li><strong>新补充的细节:</strong> 审计委员会认为,上一份年报的内控评估和普华永道(PwC)的内控意见&quot;不应再被依赖&quot;。4月和7月两个季度的披露控制结论也受影响。这条来自 Dealroom,是二手转述,我没有核对一手文件。</li><li><strong>台湾出货:</strong> The National 提到,英伟达正在重新评估部分受管制产品的台湾出货。</li><li><strong>管理层表态的反差:</strong> 财务长Kress几天前还说10-Q&quot;已接近完成&quot;、预计按时提交。</li><li><strong>宏观:</strong> 有一篇未标日期的 Finimize 文章说,市场几乎确定下周加息。我无法确认它的日期,只当作参考。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">英伟达10-Q延迟与内控重大缺陷(12/4盘后,来源:Axios、Dealroom、StockAnalysis、The National)</h3><p class="field-row"><span class="field-label">事件</span>** 英伟达提交NT 10-Q,称高管层未按利益冲突政策报告关系,热线举报没有上报。公司称已发布的财报没有出错。周五常规交易时段股价约-7.8%(Axios)。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达、台积电、HBM、AI服务器链、SMCI、受出口管制影响的销售。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">周五的下跌发生在文件公布之前。&quot;此前内控意见不应依赖&quot;是收盘后才出现的新信息,要到周一开盘才会第一次被定价。我没有找到盘后或周一盘前的价格,所以不知道市场是否已经部分反应。这是推断,方向和幅度都未知。</span></p></article><article class="card"><h3 class="card-title">台湾出货重新评估</h3><p class="field-row"><span class="field-label">事件</span>** The National 称英伟达在重新评估部分受管制产品的台湾出货。我没有找到更多细节。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 台积电、台湾AI服务器代工厂、东南亚算力交付。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">只有单一二手来源,范围和金额都不清楚,容易被叙事放大。</span></p></article><article class="card"><h3 class="card-title">FOMC前的宏观背景(承接上期)</h3><p class="field-row"><span class="field-label">事件</span>** 12/9 FOMC,市场预期仍偏向加息,来源是上述未标日期的文章。上期的非农数据和失业率分歧没有新进展。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 美债收益率、美元、银行、黄金。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">与上期一致。英伟达的截止日与FOMC同日,12/9的波动可能叠加。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">链条一:内控缺陷 → 审计信任成本</h3><div class="chain-flow"><span class="chain-node">内控意见作废</span><span class="chain-arrow">→</span><span class="chain-node">审计重新核查</span><span class="chain-arrow">→</span><span class="chain-node">财报可信度折价</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">指数权重承压</span></div><p class="field-row"><span class="field-label">逻辑</span>审计意见被撤回,意味着此前&quot;内控有效&quot;的结论要重做。重做的结果会决定12/9能否按时提交10-Q。如果再次延期,可能触发更严格的监管或交易所后续程序。英伟达是指数的最大权重之一,它的折价会通过被动资金拖累整个大盘。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">第一环周一才会定价,后面几环依赖12/9的结果。这是逻辑推演,没有找到具体的资金流数据。</span></p></article><article class="card" style="--accent-light:#eb6834;--accent-dark:#d95926"><h3 class="card-title">链条二:台湾出货复核 → 供应链节奏</h3><div class="chain-flow"><span class="chain-node">出货复核</span><span class="chain-arrow">→</span><span class="chain-node">交付延后</span><span class="chain-arrow">→</span><span class="chain-node">台系代工厂订单</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">云厂商算力计划</span></div><p class="field-row"><span class="field-label">逻辑</span>如果部分出货暂停等待合规确认,台系服务器代工厂的出货节奏会受影响,云厂商的算力上线时间也会推迟。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">只有一个二手来源,每一环都是假设。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">作废的体检报告</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>审计委员会说,去年的&quot;内控体检报告&quot;不能再信了。就像医生说上次的体检结论要重做,问题不一定很大,但得重新来一遍。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le comité d&#x27;audit dit qu&#x27;on ne peut plus se fier au bilan de santé de l&#x27;an dernier. Ce n&#x27;est pas forcément grave, mais il faut tout refaire." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le comité d&#x27;audit dit qu&#x27;on ne peut plus se fier au bilan de santé de l&#x27;an dernier. Ce n&#x27;est pas forcément grave, mais il faut tout refaire.</p></div></div></article><article class="card"><h3 class="card-title">说好的&quot;快完成了&quot;</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>财务长几天前还说10-Q&quot;接近完成&quot;,随后公司就提交了延期通知。这中间的落差,是市场周一要消化的。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La directrice financière disait il y a quelques jours que le 10-Q était presque prêt. Puis est arrivé l&#x27;avis de retard. Le marché devra digérer cet écart." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La directrice financière disait il y a quelques jours que le 10-Q était presque prêt. Puis est arrivé l&#x27;avis de retard. Le marché devra digérer cet écart.</p></div></div></article><article class="card"><h3 class="card-title">同一天的两个截止线</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>12/9是英伟达的补交期限,也是美联储的决议日。一个关乎公司账本,一个关乎利率。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le 9 décembre, c&#x27;est à la fois l&#x27;échéance de Nvidia et la décision de la Fed. Un bilan d&#x27;entreprise et une trajectoire de taux, le même jour." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le 9 décembre, c&#x27;est à la fois l&#x27;échéance de Nvidia et la décision de la Fed. Un bilan d&#x27;entreprise et une trajectoire de taux, le même jour.</p></div></div></article><article class="card"><h3 class="card-title">没有新消息,也是信息</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>周末到周一早上没有新进展,说明公司还没有公开更多细节。这意味着周一开盘市场只能靠已有的文件定价。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Aucun fait nouveau depuis vendredi : la société n&#x27;a rien ajouté. À l&#x27;ouverture, le marché ne pourra se baser que sur les documents déjà publiés." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Aucun fait nouveau depuis vendredi : la société n&#x27;a rien ajouté. À l&#x27;ouverture, le marché ne pourra se baser que sur les documents déjà publiés.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>新增:</strong> 审计委员会认为上一份年报的内控评估和PwC意见不应再被依赖(来自Dealroom,二手)。上期这条标为&quot;未在一手文件核实&quot;,现在有了第二个转述来源,但我仍然没有看到一手文件。另外有台湾出货重新评估,以及Kress此前的&quot;按时提交&quot;表态。
+- <strong>没有变化:</strong> 12/9的截止日、-7.8%的周五跌幅、调查范围都与上期一致。我没有找到12/4之后的任何新进展。
+- <strong>没有找到:</strong> 12/7的期货、金价、Brent价格,上期的读数不更新。黄仁勋是否仍任CEO的矛盾也没有新信息。
+- <strong>下一步值得看:</strong> 周一开盘英伟达的反应、12/9前是否补交10-Q、下周CPI、12/9 FOMC。
+- 花絮板块省略,本时段没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (6)</summary><ol><li><a href="https://www.axios.com/2026/12/04/nvidia-jensen-huang-scandal-10q" target="_blank" rel="noopener">Axios: Nvidia acknowledges material weaknesses in internal control</a></li><li><a href="https://dealroom.co/news/179071-nvidia-delays-its-quarterly-filing-and-flags-material-weaknesses-in-inte/" target="_blank" rel="noopener">Dealroom: Nvidia delays its quarterly filing and flags material weaknesses</a></li><li><a href="https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses" target="_blank" rel="noopener">StockAnalysis: Nvidia delays its 10-Q and reports material weaknesses</a></li><li><a href="https://www.thenationalnews.com/future/technology/2026/12/04/nvidia-misses-10q-deadline-sec/" target="_blank" rel="noopener">The National: Nvidia misses 10-Q deadline</a></li><li><a href="https://www.ajc.com/news/2026/12/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs/" target="_blank" rel="noopener">AJC (AP): Nvidia misses an SEC deadline</a></li><li><a href="https://finimize.com/content/asia-stocks-rebound-as-nvidia-drama-meets-us-jobs-data" target="_blank" rel="noopener">Finimize: Asia stocks rebound as Nvidia drama meets US jobs data</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
