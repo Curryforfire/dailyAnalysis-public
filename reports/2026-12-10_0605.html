@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-10 06:05 CET &middot; 渲染于 2026-12-10 06:05</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>本时段无新增可核实消息;美联储9月首次加息、12/17 Lutnick作证与英伟达10-Q未提交均未变</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>美联储主席身份已核实:</strong> 搜索摘要称 9 月的加息是三年来首次,发生在美联储主席 Kevin Warsh 任内。这解决了上期&quot;主席当前身份未核实&quot;的问题。</li><li><strong>12/9 加息仍只有一个来源:</strong> 本期没有搜到 12/9 或 12/10 的决议报道或市场反应。上期 CNBC 的&quot;加息并暗示 2027 年再加两次&quot;我无法二次印证。9 月加息是今年第一次,和上期&quot;今年第二次加息&quot;的说法吻合。</li><li><strong>9 月加息的市场反应可作参照:</strong> 当时道指跌 631 点,2 年期美债收益率升至 4.734%(52 周新高)。美元走强、短端收益率上行幅度大于股市反应。这是 9 月的数据,不代表这次。</li><li><strong>英伟达 10-Q:</strong> 仍无&quot;已提交&quot;报道。12/4 的 12b-25 通知称董事会对 CEO 黄仁勋人际关系的调查自 11/8 起仍在进行,范围也涵盖是否违反出口管制规定,并提到财务报告内控存在重大缺陷。</li><li><strong>出口管制听证:</strong> 摘要称 Huang 已在 12/3 的参议院银行委员会公开听证中作证。Tim Scott 要求英伟达保留自 2023-01-01 起的相关记录。Lutnick 仍定于 12/17 接受宣誓问询。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">美联储加息与前瞻指引</h3><p class="field-row"><span class="field-label">事件</span>** 12/9 加息的说法只来自上期 CNBC 的摘要。本期没有新来源,也没有 12/10 的欧亚盘反应。已核实的背景是:Warsh 任主席,9 月首次加息,10/28 按兵不动。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 美债短端收益率、美元、长久期成长股、黄金、银行股、新兴市场货币。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">9 月的先例显示,加息后短端收益率和美元的反应比股市更直接。我没有这次的收益率和美元数据,无法判断&quot;2027 年再加两次&quot;的指引是否已被消化。看到亚欧收盘和美债数据前,不下结论。</span></p></article><article class="card"><h3 class="card-title">英伟达 10-Q 延迟、内控缺陷与董事会调查</h3><p class="field-row"><span class="field-label">事件</span>** 12/4 的 12b-25 通知没有结论。多个来源提到 SEC 调查,但范围没有得到官方确认。一篇摘要称 Kress 为&quot;interim CEO&quot;,与&quot;黄仁勋仍为 CEO 并出席听证&quot;的说法冲突,我没法核实,先不采信。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达、台积电、HBM 存储、AI 服务器链、Supermicro 等服务器厂商、出口管制合规环节。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">12b-25 的 5 天宽限期按 12/4 起算已在 12/9 前后到期,仍无提交报道。这有两种可能:已提交但搜索没覆盖,或确实逾期。请直接查 EDGAR。</span></p></article><article class="card"><h3 class="card-title">出口管制问责:Kessler、Lutnick 与走私指控</h3><p class="field-row"><span class="field-label">事件</span>** House Foreign Affairs 主席 Mast 指控 Kessler 协助英伟达规避管制。Commerce 否认,目前没有认定不当行为的记录。Warren 致信 Kessler,援引 ECRA 追问全球许可要求的执行情况。本期没有找到 Kessler 12/10 是否作证的确认。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达、AMD、半导体设备、新加坡与东南亚转口环节、BIS 许可政策。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">指控目前是单方面的,12/17 的问询才是下一个检验点。监管收紧预期可能已部分计入股价,但我没有盘面数据来判断幅度。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">本时段无法验证的链条</h3><div class="chain-flow"><span class="chain-node">加息指引</span><span class="chain-arrow">→</span><span class="chain-node">收益率上行</span><span class="chain-arrow">→</span><span class="chain-node">成长股估值承压</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">黄金持有成本上升</span></div><p class="field-row"><span class="field-label">逻辑</span>上期推演的这条链条,需要当日的收益率、美元和金价来验证。本期一个数据点也没搜到,所以不展开,也不重复上期的论述。9 月的先例(2 年期收益率创新高、美元走强)只能说明短端最先反应。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">缺数据,等亚欧盘与美债数据出来再评估。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">主席换人,先例可查</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>上期没敢确认的美联储主席,这期查到了:Warsh 任内 9 月已经加过一次息。&quot;鹰派新主席&quot;不是想象,是有先例的。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le nom du président de la Fed, que je n&#x27;osais pas confirmer, est désormais clair : Warsh, qui avait déjà relevé les taux en septembre. Le précédent existe bel et bien." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le nom du président de la Fed, que je n&#x27;osais pas confirmer, est désormais clair : Warsh, qui avait déjà relevé les taux en septembre. Le précédent existe bel et bien.</p></div></div></article><article class="card"><h3 class="card-title">9 月的剧本:债市先动,股市后到</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>9 月那次加息,2 年期收益率先创新高,道指才跌 631 点。短端利率往往比股市更早&quot;说实话&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="En septembre, le 2 ans a tiré le premier, et le Dow a suivi avec 631 points de baisse. Le court terme obligataire est souvent le premier à parler franchement." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>En septembre, le 2 ans a tiré le premier, et le Dow a suivi avec 631 points de baisse. Le court terme obligataire est souvent le premier à parler franchement.</p></div></div></article><article class="card"><h3 class="card-title">一家公司,三条战线</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>英伟达同时面对董事会调查、10-Q 逾期和国会追问,三件事互相牵连。哪一件先落地,都会影响另外两件的叙事。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Nvidia mène trois fronts à la fois : enquête du conseil, 10-Q en retard et pression du Congrès. Quand l&#x27;un se règle, il change le récit des deux autres." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Nvidia mène trois fronts à la fois : enquête du conseil, 10-Q en retard et pression du Congrès. Quand l&#x27;un se règle, il change le récit des deux autres.</p></div></div></article><article class="card"><h3 class="card-title">没搜到,就是没搜到</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>这期我没找到任何 12/10 的市场数据。与其拿旧数字凑数,不如明说&quot;今天还没有答案&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Cette fois, aucune donnée de marché du 10 décembre n&#x27;est remontée. Mieux vaut avouer « pas encore de réponse » que maquiller de vieux chiffres." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Cette fois, aucune donnée de marché du 10 décembre n&#x27;est remontée. Mieux vaut avouer « pas encore de réponse » que maquiller de vieux chiffres.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>部分得到印证:</strong> Warsh 为主席已核实。9 月首次加息的先例,与上期&quot;今年第二次加息&quot;一致。12/9 加息本身仍只有上期 CNBC 一个来源。
+- <strong>没有变化:</strong> 英伟达 10-Q 仍无提交报道。Lutnick 仍定 12/17。
+- <strong>新增背景:</strong> Mast 对 Kessler 的指控、Warren 致 Kessler 的信。Kessler 在 12/10 是否作证,仍未确认。
+- <strong>仍没有找到:</strong> 12/10 的美股、美债、美元、油价和金价数据,以及欧亚盘对加息指引的反应。12/1 的一篇摘要提到伊朗与美国可能对峙,油价在 11 月出现了自 6 月以来的首次月度下跌,这只是背景,我没有当前报价。
+- <strong>下一步值得看:</strong> 美债 2 年期与美元的当日走势;英伟达 10-Q 在 EDGAR 的状态;Kessler 听证是否举行;12/17 Lutnick 出席的形式。
+- 花絮板块省略,本时段没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (10)</summary><ol><li><a href="https://www.kiplinger.com/investing/stocks/dow-falls-631-points-after-fed-hikes-rates-stock-market-today" target="_blank" rel="noopener">Dow Falls 631 Points After Fed Hikes Rates (Kiplinger)</a></li><li><a href="https://investinglive.com/central-banks/markets-react-to-the-fed-us-dollar-rises-and-front-end-yields-jump/" target="_blank" rel="noopener">Markets react to the Fed: US dollar rises and front-end yields jump (investingLive)</a></li><li><a href="https://cdapress.com/news/2026/oct/28/the-bond-market-swings-but-us-stocks-remain-steady-after-the-fed-says-it-wont-raise-interest-rates/" target="_blank" rel="noopener">Bond market swings but US stocks remain steady after the Fed holds (CDA Press, 10/28)</a></li><li><a href="https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses" target="_blank" rel="noopener">Nvidia delays 10-Q, reports material weaknesses (StockAnalysis)</a></li><li><a href="https://www.cfodive.com/news/nvidia-cfo-says-10q-delayed-diligence-sec-legal-regulation/876058/" target="_blank" rel="noopener">Nvidia CFO says 10-Q delayed (CFO Dive)</a></li><li><a href="https://letsdatascience.com/news/nvidia-files-late-filing-notice-for-10-q-amid-board-probe-of-493316fa" target="_blank" rel="noopener">Nvidia files late-filing notice (LetsDataScience)</a></li><li><a href="https://fourweekmba.com/ai-mast-says-commerces-kessler-helped-nvidia-evade-controls/" target="_blank" rel="noopener">Mast says Commerce&#x27;s Kessler helped Nvidia evade controls (FourWeekMBA)</a></li><li><a href="https://www.techrepublic.com/article/news-nvidia-senate-chip-smuggling-apac-china/" target="_blank" rel="noopener">Jensen Huang tells Senate he suspects Nvidia chips smuggled into China (TechRepublic)</a></li><li><a href="https://www.banking.senate.gov/imo/media/doc/letter_to_kessler_re_ecra_loopholespdf.pdf" target="_blank" rel="noopener">Warren letter to Kessler on ECRA loopholes (Senate Banking)</a></li><li><a href="https://www.rttnews.com/list/commodities.aspx?Id=1511640&amp;SM=1" target="_blank" rel="noopener">Oil and gold commodity listing (RTT News)</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
