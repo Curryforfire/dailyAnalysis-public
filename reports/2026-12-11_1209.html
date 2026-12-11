@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-11 12:09 CET &middot; 渲染于 2026-12-11 12:37</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>12/10 美股据报重挫约3%,英伟达跌约5.5%,但收盘数据尚无一手确认</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>12/10 美股据报大跌:</strong> 汇总摘要称,美联储加息后的次日,Dow 收跌约 3.1%,S&amp;P 500 跌约 2.9%,Nasdaq 跌约 3.0%。点数说法不一(Dow 约 -1,300 到 -1,600)。Yahoo 的标题把原因归于 CPI、美联储与 AI 担忧,24/7 Wall St 称早盘受美联储、通胀、英伟达和黄仁勋听证影响。</li><li><strong>前一日基线已确认:</strong> 12/9 收盘(STL.News):S&amp;P 500 7,258.07(+0.01%)、Dow 50,735.17(-0.01%)、Nasdaq 24,063.38(+0.2%)、Russell 2000 2,734.85(+0.7%)。加息当天走势几乎持平,下跌发生在次日。</li><li><strong>美联储:</strong> 摘要称美联储主席 Kevin Warsh 表示通胀仍然过高,市场预期继续加息。这与上期&quot;比预期更鹰&quot;的评论一致,但我没有找到点阵图、收益率或美元的具体数据。</li><li><strong>英伟达:</strong> 10-Q 披露的内容已有更多来源印证:SEC、司法部、商务部和多个州的调查,&quot;罚款可能重大&quot;,内部控制存在重大缺陷,无需重述,并有多起证券集体诉讼。</li><li><strong>价格路径:</strong> 据 BeInCrypto,12/9 收盘 $132.82,盘后先跌到 $125.87,随后反弹到 $136。ZeroHedge 称一度到 $137,回落至略低于 $135。12/10 的 -5.5% 来自汇总摘要,是否发生在这条路径之后,我无法确认。</li><li><strong>AI 基建链条:</strong> 摘要提到 NScale(英伟达支持的建设商)的数据中心建设暂停,以及德州推迟部分 AI 项目。两条都只见于摘要,没有看到原文。</li><li><strong>周五早盘:</strong> Nasdaq 100 期货约 +0.2%,暗示抛售暂缓。这是摘要中的单一说法。</li><li><strong>仍缺:</strong> 美债收益率、美元、油价、金价,以及 12/10 的 CPI 数据本身。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">12/10 美股重挫(据报)</h3><p class="field-row"><span class="field-label">事件</span>** 来源为汇总摘要,引用 CNBC、24/7 Wall St、Reuters(Investing.com)和 Yahoo,时间为 12/10 美国交易时段。收盘数字未经 AP 表格核对。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 大型科技股、AI 算力链、高估值成长股、美债短端、美元、防御板块。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">12/9 几乎持平、12/10 才大跌,说明市场把&quot;加息加点阵图&quot;消化成了一次性重估,而不是分阶段下调。如果周五期货只有 +0.2%,尚不足以说明下跌已经走完。若跌幅属实,第一轮兑现已经发生,继续追空的边际赔率会下降。若跌幅不实,这条整体失效。</span></p></article><article class="card"><h3 class="card-title">英伟达:10-Q 披露叠加大盘下跌</h3><p class="field-row"><span class="field-label">事件</span>** 12/9 盘后在 $125.87 到 $137 之间剧烈波动,12/10 据报收跌约 5.5%,接近 2026 年低点。来源包括 BeInCrypto、ZeroHedge 与汇总摘要。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达、AMD、AI 服务器与光模块链、BIS 出口许可、审计与治理、东南亚转口环节。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">披露的&quot;调查&quot;与&quot;控制缺陷&quot;是长期风险,罚款金额与时间表都未知。-5.5% 里有多少来自 10-Q、多少来自大盘与美联储,没有来源能拆开。所以无法说这些信息已充分反映。</span></p></article><article class="card"><h3 class="card-title">AI 基建资本开支担忧(NScale、德州项目)</h3><p class="field-row"><span class="field-label">事件</span>** 摘要称英伟达支持的 NScale 暂停数据中心建设,德州推迟部分 AI 项目。时间约 12/10,单一汇总来源。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 数据中心建设商、电力与电网设备、GPU 租赁公司、高杠杆 AI 基建融资。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">两条消息都没有一手出处,在加息和大跌背景下容易被放大。如果有原文确认规模,这条才有基本面含义。</span></p></article><article class="card"><h3 class="card-title">美联储加息与后续路径</h3><p class="field-row"><span class="field-label">事件</span>** 12/9 加息 25bp 至 4.00%–4.25%。Warsh 称通胀仍高,市场预期更多加息。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 美债短端、美元、成长股、黄金、日元。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">12/10 的股市反应显示市场在次日才定价了鹰派信号,但我仍没有收益率和美元数据,不能判断债市是否同步。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">鹰派美联储 → AI 估值收缩</h3><div class="chain-flow"><span class="chain-node">加息并预告续加</span><span class="chain-arrow">→</span><span class="chain-node">折现率上升</span><span class="chain-arrow">→</span><span class="chain-node">高估值科技下杀</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">AI 资本开支收紧</span></div><p class="field-row"><span class="field-label">逻辑</span>利率路径变陡,会压低长久期成长股的现值,英伟达这类占指数权重很大的公司拉动指数下跌。股价下跌又抬高 AI 基建建设商的融资成本,NScale 与德州项目的推迟(如属实)就是这一环。资本开支预期下调会反过来减少 GPU 订单,形成回路。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">前两跳有价格数据支持(据报),后两跳只有未经证实的项目推迟消息。需要看美债收益率和大厂的资本开支表态。</span></p></article><article class="card" style="--accent-light:#eb6834;--accent-dark:#d95926"><h3 class="card-title">披露风险 → 英伟达估值折价(延续)</h3><div class="chain-flow"><span class="chain-node">10-Q 披露调查</span><span class="chain-arrow">→</span><span class="chain-node">治理风险溢价</span><span class="chain-arrow">→</span><span class="chain-node">许可审查收紧</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">中国与东南亚预期下调</span></div><p class="field-row"><span class="field-label">逻辑</span>公司自己写下的&quot;罚款可能重大&quot;让合规部门更难忽视。重大控制缺陷抬高治理折价。若 12/17 的 Lutnick 问询带出政策调整,转口环节审查会变严。每一跳目前只是推演,没有违规认定。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">价格里无法拆出这部分影响。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">平静的加息日,难受的第二天</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>加息当天指数几乎纹丝不动,第二天才一口气下跌近 3%。消息出来时市场在&quot;消化&quot;,到了第二天才开始&quot;算账&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le jour de la hausse, les indices n&#x27;ont presque pas bougé. C&#x27;est le lendemain que la note est arrivée, d&#x27;un coup, près de 3 %." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le jour de la hausse, les indices n&#x27;ont presque pas bougé. C&#x27;est le lendemain que la note est arrivée, d&#x27;un coup, près de 3 %.</p></div></div></article><article class="card"><h3 class="card-title">一个 4 月的 7,022 点</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>S&amp;P 500 在 12/9 收在 7,258,较 10 月高点已经下来一截。据报英伟达一家就占了指数自 10 月以来损失的近一半。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Selon les comptes rendus, Nvidia à elle seule représente près de la moitié de la perte de l&#x27;indice depuis octobre. Quand un seul titre pèse autant, l&#x27;indice n&#x27;a plus beaucoup de diversification." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Selon les comptes rendus, Nvidia à elle seule représente près de la moitié de la perte de l&#x27;indice depuis octobre. Quand un seul titre pèse autant, l&#x27;indice n&#x27;a plus beaucoup de diversification.</p></div></div></article><article class="card"><h3 class="card-title">价格先跌后涨的 10-Q 夜</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>英伟达 10-Q 提交后,盘后从 $125.87 反弹到 $136。反弹之后第二天又被卖下去,说明市场对坏消息的消化是&quot;分批&quot;的。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Après le dépôt du 10-Q, l&#x27;action a rebondi de 125,87 à 136 dollars en après-Bourse. Le lendemain, elle s&#x27;est refait vendre. Le marché digère les mauvaises nouvelles par vagues." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Après le dépôt du 10-Q, l&#x27;action a rebondi de 125,87 à 136 dollars en après-Bourse. Le lendemain, elle s&#x27;est refait vendre. Le marché digère les mauvaises nouvelles par vagues.</p></div></div></article><article class="card"><h3 class="card-title">数字太整齐时先问一句</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>汇总摘要给的跌幅整整齐齐,偏偏我没找到 AP 的收盘表。数字越像&quot;标准答案&quot;,越要多问一句&quot;原文在哪&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le résumé donne des chiffres bien ronds, mais je n&#x27;ai pas trouvé le tableau de clôture d&#x27;AP. Plus un chiffre ressemble à une réponse toute faite, plus il faut demander la source." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le résumé donne des chiffres bien ronds, mais je n&#x27;ai pas trouvé le tableau de clôture d&#x27;AP. Plus un chiffre ressemble à une réponse toute faite, plus il faut demander la source.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>新进展:</strong> 12/10 的美股行情终于有了线索:据报大幅下跌(S&amp;P 约 -2.9%),英伟达约 -5.5%。同时确认了 12/9 加息日收盘几乎持平。这是上期反复缺失的数据,但 12/10 的数字来自汇总摘要,没有一手收盘表。
+- <strong>被印证:</strong> 英伟达 10-Q 披露的内容(调查、罚款可能重大、控制缺陷、无重述、集体诉讼)有了更多来源。上期&quot;可能滞后&quot;的判断仍然成立,因为无法拆分英伟达下跌里 10-Q 的占比。
+- <strong>仍未证实:</strong> 黄仁勋 11 月辞职后复职的说法,本期没有新来源,继续按传闻处理。
+- <strong>新增但未证实:</strong> NScale 暂停建设、德州推迟 AI 项目,各只有单一摘要来源。
+- <strong>没有应验或没有变化:</strong> Lutnick 12/17 问询与 ECB 12/17 无新增信息。
+- <strong>仍没有找到:</strong> 美债收益率、美元、油价、金价、CPI 数据本身,以及 AP 的 12/10 收盘表。
+- <strong>下一步值得看:</strong> AP 或 La Nacion 的 12/10 收盘表;周五美股开盘能否企稳;美债 2 年期与美元;EDGAR 上的英伟达 10-Q 和 8-K。
+- 花絮板块省略,本时段没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (12)</summary><ol><li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-wednesday-1292026-nid09122026/" target="_blank" rel="noopener">How major US stock indexes fared Wednesday 12/9/2026 (La Nacion)</a></li><li><a href="https://www.stl.news/stock-market-closing-report-december-9-2026/" target="_blank" rel="noopener">Stock market closing report, December 9, 2026 (STL.News)</a></li><li><a href="https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html" target="_blank" rel="noopener">Stock market news for Dec. 10, 2026 (CNBC)</a></li><li><a href="https://247wallst.com/investing/2026/12/10/stock-market-today-the-fed-inflation-nvidia-and-jensen-huang-set-to-make-for-a-volatile-morning/" target="_blank" rel="noopener">Stock Market Today: The Fed, Inflation, NVIDIA, and Jensen Huang (24/7 Wall St)</a></li><li><a href="https://www.investing.com/news/economy-news/wall-st-futures-drop-as-nvidia-warning-hawkish-fed-sap-sentiment-5078748" target="_blank" rel="noopener">Wall St futures drop as Nvidia warning, hawkish Fed sap sentiment (Reuters via Investing.com)</a></li><li><a href="https://finance.yahoo.com/markets/live/stock-market-today-cpi-report-weighs-on-dow-nasdaq-sinks-with-jensen-huangs-congressional-hearing-in-focus-161819073.html" target="_blank" rel="noopener">Stock market today: Dow falls 1,500 points (Yahoo Finance)</a></li><li><a href="https://stocksdownunder.com/us-stock-market-crash-today-dow-jones-1300/" target="_blank" rel="noopener">Why Is the US Stock Market Crashing Today? (StocksDownUnder)</a></li><li><a href="https://coincentral.com/stock-market-today-fed-signals-more-rate-hikes-as-nasdaq-slides/" target="_blank" rel="noopener">Stock Market Today: Fed Signals More Rate Hikes as Nasdaq Slides (CoinCentral)</a></li><li><a href="https://beincrypto.com/nvidia-delayed-10-q-us-probes-fines/" target="_blank" rel="noopener">Delayed Nvidia 10-Q Is Finally In (BeInCrypto)</a></li><li><a href="https://www.zerohedge.com/markets/nvidia-files-10-q-49-minutes-spare-no-restatement-material-weaknesses-persist-export-fines" target="_blank" rel="noopener">Nvidia files 10-Q 49 minutes to spare (ZeroHedge)</a></li><li><a href="https://aiweekly.co/alerts/nvidia-10-q-discloses-sec-doj-probes-into-megaspeed-and-huang" target="_blank" rel="noopener">Nvidia 10-Q Discloses SEC, DOJ Probes Into Megaspeed and Huang (aiweekly)</a></li><li><a href="https://cryptobriefing.com/nvidia-faces-mounting-investigations-penalty-risk/" target="_blank" rel="noopener">Nvidia faces mounting federal and state investigations (Crypto Briefing)</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
