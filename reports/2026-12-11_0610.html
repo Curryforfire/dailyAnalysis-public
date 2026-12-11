@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-11 06:10 CET &middot; 渲染于 2026-12-11 06:27</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>英伟达延迟的10-Q据报已提交,披露SEC/DOJ调查与重大罚款可能;12/10行情仍缺</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>英伟达 10-Q 据报已提交:</strong> 多个二手来源称,英伟达在周三(约 12/9)截止前不到 50 分钟提交了延迟的季报。这是自 2006 年以来首次延迟。上期的&quot;未确认&quot;状态可以更新,但仍需以 EDGAR 为准。</li><li><strong>披露内容(二手转述):</strong> SEC、司法部、商务部和多个州的调查,涉及 Megaspeed、出口合规和黄仁勋本人。公司称出口罚款&quot;reasonably possible and could be material&quot;。报道还提到内部财务报告控制存在重大缺陷,以及未发现重述。Megaspeed 在 7 月的 10-Q 中一次都没出现,这次出现 17 次。</li><li><strong>身份与处境:</strong> 英伟达未被起诉,官员称其在配合调查。有一份来源称黄仁勋 11 月因违反行为准则辞职、后被董事会复职。这条只见于单一二手摘要,我无法核实,请当作未证实传闻。</li><li><strong>行情仍缺:</strong> 唯一能确认的是 12/8 收盘(AP 经 La Nacion):S&amp;P 500 7,257.08(+0.5%)、道指 50,738.80(+0.6%)、纳指 24,026.10(+0.8%),科技股在两日下跌后反弹。12/10 数据没有找到。</li><li><strong>Lutnick 12/17 闭门问询:</strong> 本期没有新增信息。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">英伟达延迟 10-Q 提交:调查与罚款披露</h3><p class="field-row"><span class="field-label">事件</span>** 来源为 aiweekly、ZeroHedge、BeInCrypto 等二手来源,时间约 12/9–12/10。公司此前在 12/4 提交了 12b-25 延迟通知。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达、AMD、AI 服务器链、BIS 许可政策、审计与公司治理、新加坡与东南亚转口环节。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">&quot;无重述但有重大缺陷、罚款可能重大&quot;属于分阶段消化的信息。搜到的股价跌幅(5.9%、7%、7.6%)对应的是延迟消息和 DOJ 报道出现时,不是提交 10-Q 之后的反应。我没有找到 10-Q 提交后的价格,无法判断是否已 price in。</span></p></article><article class="card"><h3 class="card-title">黄仁勋任职状态传闻</h3><p class="field-row"><span class="field-label">事件</span>** 单一二手来源称其 11 月辞职后复职。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达治理溢价、大型科技股的关键人风险。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">单一来源、无法核实,与上期和其他来源的叙述不完全一致。在一手文件(8-K)确认前不应据此判断。</span></p></article><article class="card"><h3 class="card-title">美联储加息后的市场反应(数据缺口,延续)</h3><p class="field-row"><span class="field-label">事件</span>** 12/9 加息 25bp 至 4.00%–4.25%,会前约 95% 已被定价。会前分析认为市场对后续加息的定价比美联储点阵图多约 50bp,美元方向取决于点阵图。12/9 有评论称美联储&quot;比预期更鹰&quot;。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 美债短端、美元、成长股、黄金、日元。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">没有找到决议后的收益率和美元数据,所以&quot;鹰派&quot;的市场含义还不能确认。</span></p></article><article class="card"><h3 class="card-title">Lutnick 12/17 闭门问询与 ECB 12/17 决议</h3><p class="field-row"><span class="field-label">事件</span>** 无新增信息。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">(Lutnick)、【已Price in】(ECB,依据仍弱,无欧元或欧债数据)。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">披露风险 → 英伟达估值折价</h3><div class="chain-flow"><span class="chain-node">10-Q 披露调查</span><span class="chain-arrow">→</span><span class="chain-node">治理风险溢价</span><span class="chain-arrow">→</span><span class="chain-node">许可与审查收紧</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">中国收入预期下调</span></div><p class="field-row"><span class="field-label">逻辑</span>10-Q 把&quot;调查&quot;和&quot;罚款可能重大&quot;从媒体报道变成公司自己的法律披露,机构的风控和合规部门更难忽视。重大控制缺陷会拉高审计与合规成本,也可能让部分投资者要求更高的风险折价。若 12/17 的问询带出具体政策调整,BIS 对转口环节的审查会变严,中国及东南亚出货预期被压缩。每一跳目前都只是推演,没有违规认定。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">披露刚出现,价格反应我没有数据。罚款金额和时间表都未知。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">最后 49 分钟</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>全球市值最高的公司之一,在截止前不到 50 分钟才交作业,这是近 20 年来头一回。市场不一定在意内容,但会记住&quot;差点迟交&quot;这件事。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;une des plus grosses capitalisations mondiales a rendu son rapport à moins de 50 minutes de l&#x27;échéance, une première depuis 2006. Le contenu compte, mais le « presque en retard » reste dans les mémoires." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;une des plus grosses capitalisations mondiales a rendu son rapport à moins de 50 minutes de l&#x27;échéance, une première depuis 2006. Le contenu compte, mais le « presque en retard » reste dans les mémoires.</p></div></div></article><article class="card"><h3 class="card-title">从传闻到公司自己写下来</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>调查原本是&quot;据报道&quot;,现在成了公司自己写进文件的话。同一件事,措辞一换,法律和投资委员会的分量就不一样了。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Les enquêtes n&#x27;étaient que des « selon la presse ». Elles sont maintenant écrites par l&#x27;entreprise elle-même. Même fait, mais le poids juridique change." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Les enquêtes n&#x27;étaient que des « selon la presse ». Elles sont maintenant écrites par l&#x27;entreprise elle-même. Même fait, mais le poids juridique change.</p></div></div></article><article class="card"><h3 class="card-title">一个只有单一来源的辞职</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>有一条摘要说黄仁勋 11 月辞职又复职。这种故事越戏剧化,越该先问&quot;第二个来源在哪&quot;。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Un résumé évoque une démission puis un retour de Jensen Huang en novembre. Plus l&#x27;histoire est dramatique, plus il faut demander où est la deuxième source." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Un résumé évoque une démission puis un retour de Jensen Huang en novembre. Plus l&#x27;histoire est dramatique, plus il faut demander où est la deuxième source.</p></div></div></article><article class="card"><h3 class="card-title">找不到的那一天(第三期)</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>我又去搜 12/10 的收盘价,又拿回来 9 月加息的旧文章。这一天的数字,今天还是没搜到。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="J&#x27;ai de nouveau cherché la clôture du 10 décembre et je retombe sur des articles de la hausse de septembre. Ce jour-là reste introuvable." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>J&#x27;ai de nouveau cherché la clôture du 10 décembre et je retombe sur des articles de la hausse de septembre. Ce jour-là reste introuvable.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>新进展:</strong> 英伟达 10-Q 从&quot;未确认&quot;变为&quot;据多个二手来源已提交&quot;,并带来调查、罚款和控制缺陷的披露。这是本期最大的增量,但我没有看到原文。
+- <strong>新增但未证实:</strong> 黄仁勋 11 月辞职后复职的说法,只有单一来源。
+- <strong>仍无变化:</strong> Lutnick 12/17 闭门问询;ECB 12/17;美联储加息 25bp 至 4.00%–4.25%。
+- <strong>仍没有找到:</strong> 12/10 的美股、美债、美元、油价、金价,以及 10-Q 提交后的英伟达股价。
+- <strong>下一步值得看:</strong> EDGAR 上的英伟达 10-Q 与相关 8-K;英伟达的盘前与盘中反应;美债 2 年期与美元的当日走势;12/17 问询后的记录或议员表态。
+- 花絮板块省略,本时段没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (9)</summary><ol><li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-1282026-nid08122026/" target="_blank" rel="noopener">How major US stock indexes fared Tuesday 12/8/2026 (La Nacion)</a></li><li><a href="https://www.itv.com/news/2026-12-08/wall-street-opens-higher-ending-two-day-sell-off" target="_blank" rel="noopener">Wall Street opens higher, ending two-day sell-off (ITV)</a></li><li><a href="https://beincrypto.com/nvidia-delayed-10-q-us-probes-fines/" target="_blank" rel="noopener">Delayed Nvidia 10-Q Is Finally In (BeInCrypto)</a></li><li><a href="https://www.zerohedge.com/markets/nvidia-files-10-q-49-minutes-spare-no-restatement-material-weaknesses-persist-export-fines" target="_blank" rel="noopener">Nvidia files 10-Q 49 minutes to spare (ZeroHedge)</a></li><li><a href="https://aiweekly.co/alerts/nvidia-10-q-discloses-sec-doj-probes-into-megaspeed-and-huang" target="_blank" rel="noopener">Nvidia 10-Q Discloses SEC, DOJ Probes Into Megaspeed and Huang (aiweekly)</a></li><li><a href="https://www.globalbankingandfinance.com/nvidia-files-delayed-quarterly-report-governance-china-chip/" target="_blank" rel="noopener">Nvidia files delayed quarterly report (Global Banking &amp; Finance)</a></li><li><a href="https://finimize.com/content/tech-stocks-slid-as-nvidia-faced-fresh-headlines" target="_blank" rel="noopener">Tech stocks slid as Nvidia faced fresh headlines (Finimize)</a></li><li><a href="https://investinglive.com/central-banks/fed-set-to-hike-25bp-but-jpmorgan-bny-warn-the-dot-plot-may-disappoint-dollar-bulls/" target="_blank" rel="noopener">Fed set to hike 25bp, but JPMorgan, BNY warn the dot plot may disappoint dollar bulls (investingLive)</a></li><li><a href="https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee" target="_blank" rel="noopener">Transcript of Jensen Huang&#x27;s Senate Banking testimony (Tech Policy Press)</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
