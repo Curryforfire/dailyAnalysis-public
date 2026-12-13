@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-13 18:08 CET &middot; 渲染于 2026-12-13 18:18</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>周五美股收涨但周线大跌；金银12/10数据获交叉印证，金银比升至约86；Brent急跌仍缺主流来源</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>周五美股小幅反弹，周线仍大跌：</strong> 搜索摘要称12/11标普500 +0.3%、纳指 +1.1%、道指 -0.3%。周线标普约 -3.2%，道指约 -3.5%。纳指周线有 -2.5% 的说法，但我没有核实。</li><li><strong>12/10金银数据获印证：</strong> USAGold 报12/11现货金 $3,697.78（+$14.17）、银 $42.95（-0.18）。倒推前一日收盘约 $3,683.6 和 $43.13，与上期 metalcharts 的 $3,683 和 $43.14 吻合。</li><li><strong>金银比升至约86：</strong> USAGold 标题称&quot;油价大跌、收益率回落，金价稳在3,700附近，银偏弱&quot;。上期按 metalcharts 算的比值约 85.4。</li><li><strong>Brent 急跌仍未确认：</strong> Kalshi 摘要仍写 $83.80（-5.7%），归因于伊朗战事担忧缓和，另一处摘要提到美国众议院投票限制对伊战争。USAGold 的&quot;oil tumbles&quot;与方向一致，但不能确认幅度。</li><li><strong>AI 数据中心项目暂停：</strong> 一则摘要提到这是周内压制美股的因素之一，没有项目名称、来源或日期，不展开。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">周五美股：反弹但周线重挫</h3><p class="field-row"><span class="field-label">事件</span>12/11收盘数据来自搜索摘要（lanacion 转载 AP 的&quot;How major US stock indexes fared&quot;，另有 Finviz、Nasdaq.com 条目）。摘要里的细节互相矛盾：标题称&quot;油价下跌带来反弹&quot;，道指却下跌0.3%，纳指周线数字也有两种说法。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>科技/AI 大盘股、航空（受益于油价回落）、银行、利率敏感板块。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">周五反弹只收复了周内跌幅的一小部分，Fed 点阵图（2027年再加息两次）的估值冲击是否已消化仍不清楚。周一开盘要一次性反映周末消息。这是推断，不是收盘数据的结论。</span></p></article><article class="card"><h3 class="card-title">金银12/10暴跌后企稳，金银比升至约86</h3><p class="field-row"><span class="field-label">事件</span>Kitco 12/10早盘报道标题为&quot;金价跌破$3,800，银价暴跌，Fed 暗示更多加息&quot;。USAGold 12/11数据显示金微涨0.38%、银微跌0.42%。CNBC 的早盘引述（金 +1.1% 至 $3,722，盘中低点 $3,640.99，为12/4以来最低）出自 USAGold 转载，我没法确定它对应哪一天。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>金矿股、白银 ETF、矿业、美元、实际利率。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">12/10的单日冲击已被主流来源（Kitco）和两个数据源共同确认，12/11基本横盘，说明第一轮兑现已完成。金银比继续走阔说明银仍是弱势一方，但这是单日数据，不构成趋势。</span></p></article><article class="card"><h3 class="card-title">Brent 12/11 疑似大跌（仍未确认）</h3><p class="field-row"><span class="field-label">事件</span>Kalshi 摘要仍是唯一的具体数字（$83.80，-5.7%）。USAGold 的&quot;oil tumbles&quot;间接支持方向。上期记录的12/9 Brent 为 $89.70（Nation Thailand），12/10为 $90.18（Euronext）。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>油服与上游、炼化、航空、通胀预期、利率路径。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">方向有旁证，幅度没有。该页面是预测市场的自动摘要，且归因（伊朗冲突降温、众议院投票）没有任何通讯社佐证。周一开盘前不应当作事实。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">油价回落 → 通胀预期 → Fed 路径 → 估值（待验证版）</h3><div class="chain-flow"><span class="chain-node">油价急跌</span><span class="chain-arrow">→</span><span class="chain-node">通胀预期降温</span><span class="chain-arrow">→</span><span class="chain-node">收益率回落</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">成长股与金价受支撑</span></div><p class="field-row"><span class="field-label">逻辑</span>USAGold 的标题把&quot;油价大跌&quot;和&quot;收益率回落&quot;并列，金价在 $3,700 附近企稳，美股科技也随之反弹，三者方向一致。但油价跌幅本身未经确认，Fed 加息路径由核心通胀和就业决定，单日油价改变不了点阵图。所以这条链条只能作为周一要核对的假设。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">链条起点（Brent 跌幅）未经核实，我不能把它当作已发生的传导。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">两个独立数据源对上了</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>上期那个&quot;来源不够主流&quot;的金银数据，这次被另一家的前一日数字倒推出来对上了，误差在一美分以内。单个来源不可信，两个来源互相咬合就不一样了。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Les chiffres de l&#x27;or et de l&#x27;argent que je jugeais fragiles la dernière fois se recoupent maintenant avec une deuxième source, à quelques centimes près. Une source seule ne prouve rien, deux qui s&#x27;emboîtent, c&#x27;est déjà autre chose." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Les chiffres de l&#x27;or et de l&#x27;argent que je jugeais fragiles la dernière fois se recoupent maintenant avec une deuxième source, à quelques centimes près. Une source seule ne prouve rien, deux qui s&#x27;emboîtent, c&#x27;est déjà autre chose.</p></div></div></article><article class="card"><h3 class="card-title">金银比 86：银是放大镜，也是被甩在后面的那个</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>金价稳在3,700附近，银却还在往下掉，金银比升到约86。白银涨的时候冲得比黄金快，跌下来也更狠。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;or tient autour de 3 700 $ pendant que l&#x27;argent continue de glisser : le ratio grimpe vers 86. L&#x27;argent monte plus vite que l&#x27;or, mais il tombe aussi plus fort." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;or tient autour de 3 700 $ pendant que l&#x27;argent continue de glisser : le ratio grimpe vers 86. L&#x27;argent monte plus vite que l&#x27;or, mais il tombe aussi plus fort.</p></div></div></article><article class="card"><h3 class="card-title">周五反弹，周线仍是红的</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>周五纳指涨了1%以上，但整周还是大幅下跌，像是爬楼梯时往上走了一级，前面却是掉下去好几层。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le Nasdaq a gagné plus de 1 % vendredi, mais la semaine reste très négative : on remonte une marche après avoir dévalé plusieurs étages." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le Nasdaq a gagné plus de 1 % vendredi, mais la semaine reste très négative : on remonte une marche après avoir dévalé plusieurs étages.</p></div></div></article><article class="card"><h3 class="card-title">摘要之间会打架</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>同一天的美股摘要里，标题说&quot;反弹&quot;，道指却是下跌的，纳指周线也有两个数字。读这类转述时，数字之间能不能互相对上，本身就是一道检验。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Dans les résumés de Wall Street de vendredi, le titre parle de rebond alors que le Dow recule, et deux chiffres circulent pour le Nasdaq hebdomadaire. Quand les chiffres ne se recoupent pas entre eux, c&#x27;est déjà un signal." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Dans les résumés de Wall Street de vendredi, le titre parle de rebond alors que le Dow recule, et deux chiffres circulent pour le Nasdaq hebdomadaire. Quand les chiffres ne se recoupent pas entre eux, c&#x27;est déjà un signal.</p></div></div></article><article class="card"><h3 class="card-title">周日：所有人都在等周一</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>今天周日市场休市，周五之后的所有消息要在周一一次性反映。如果油价的暴跌是真的，周一的第一个问题就是它还会不会继续。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Dimanche, les marchés sont fermés, et tout ce qui est tombé depuis vendredi sera digéré d&#x27;un seul coup lundi. Si la chute du pétrole est réelle, la première question sera de savoir si elle se poursuit." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Dimanche, les marchés sont fermés, et tout ce qui est tombé depuis vendredi sera digéré d&#x27;un seul coup lundi. Si la chute du pétrole est réelle, la première question sera de savoir si elle se poursuit.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>已补齐：</strong> 周五美股收盘（搜索摘要，细节有矛盾）、12/11金银（USAGold，倒推与 metalcharts 吻合）、Kitco 12/10 的主流确认。
+- <strong>仍未补齐：</strong> Brent/WTI 12/11 的通讯社结算价、美债10年期收益率具体水平、CME FedWatch 1月概率。
+- <strong>上期预期的核对：</strong> 上期把 Brent $83.80 列为&quot;待核实线索&quot;。本期有间接旁证（USAGold 的&quot;oil tumbles&quot;），但没有直接确认，维持原判断。上期把金银12/10暴跌标为&quot;情绪博弈-高风险&quot;，本期有 Kitco 确认，已降为【已Price in】。
+- <strong>芯片出口线索：</strong> 本期搜索只返回旧稿，没有新进展，不重复。
+- 花絮板块省略，本时段没有可核实的条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (5)</summary><ol><li><a href="https://kalshi.com/markets/kxbrentw/brent-crude-oil-price-on-dec-18-2026-at-5-00-pm-est/kxbrentw-26dec1817" target="_blank" rel="noopener">Kalshi: Brent crude oil price market page (unverified digest)</a></li><li><a href="https://www.nationthailand.com/news/world/40074465" target="_blank" rel="noopener">Nation Thailand: Brent falls 1.16% on December 9</a></li><li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/" target="_blank" rel="noopener">La Nación (AP): How major US stock indexes fared Friday, 12/11/2026</a></li><li><a href="https://www.kitco.com/news/article/2026-12-10/gold-falls-below-3800-silver-tumbles-fed-signals-more-rate-hikes-kitco-am" target="_blank" rel="noopener">Kitco AM Report, 12/10/2026: Gold falls below $3,800, silver tumbles</a></li><li><a href="https://www.usagold.com/daily-precious-metals-market-report-december-11-2026/" target="_blank" rel="noopener">USAGold: Daily precious metals market report, 12/11/2026</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
