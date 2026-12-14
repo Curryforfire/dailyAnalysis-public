@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-14 18:05 CET &middot; 渲染于 2026-12-14 18:06</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>Fed 加息后金价回落至约$3,685，Brent 回升至$86上下；英伟达受监管与出口压力</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>Brent 回升，上期数字得到印证：</strong> 周五结算 $84.77 有第二个来源对上。周一早盘约 $85.6–$85.7（FXEmpire、OilPrice、NewsBreak），Fortune 美东 5:45 报 $87.61。</li><li><strong>金价口径对齐：</strong> 上期无法解释的 $3,833 和 Kitco 9 月的 $4,333 不是矛盾，是金价一路下跌。周五收盘 $3,730.62，周周跌 1.70%，周一早盘约 $3,685（FXStreet）。</li><li><strong>Fed 已在 12/9 加息：</strong> 来源称加息 25bp 至 4.00%–4.25%，投票 12-0，今年第二次，并暗示 2027 年再加两次，比市场预期更鹰。</li><li><strong>欧洲央行周：</strong> ECB 周四（12/17）多数预期加息至 2.75%，BoE 同日，BoJ 周五（12/18）。有一家聚合站说 ECB 将降息，与其他来源冲突，我不采信。</li><li><strong>英伟达：</strong> 美国议员推动商务部长 Lutnick 收紧对华出口；12/8 司法部公布约 $25 亿服务器（B200/H200）经 Megaspeed 转运至中国的指控；黄仁勋宣布海外区域云“只租不售”。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">Fed 加息 + 金银双杀</h3><p class="field-row"><span class="field-label">事件</span>12/9 Fed 加息并给出偏鹰指引。金价当周一度冲到 $3,853，随后单日大跌，周线 -1.7%。白银周跌约 5%（FXStreet、Kitco、fmvgold，均非一手）。周一金价继续在 $3,750 受阻后回落。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>美元、美债收益率、金银矿业股、白银 ETF、利率敏感成长股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">加息和指引的第一轮冲击已在 12/9–12/11 兑现。周一的小幅下探是延续而不是新消息。Kitco 调查里分析师分歧（43% 看涨，21% 看跌），没有一致预期可以反着做。</span></p></article><article class="card"><h3 class="card-title">Brent：战争溢价回吐后小幅反弹</h3><p class="field-row"><span class="field-label">事件</span>周五结算 $84.77，周一早盘约 $85.7，涨约 1%。NewsBreak 把部分涨幅归因于伊朗的油轮水雷说法，美军中央司令部（CENTCOM）否认。我找到的 CENTCOM 否认水雷的报道多是 9 月前后的，没法确认 12/14 是否有新一轮说法，这一点只当背景。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>航空、油服与上游、炼化、通胀预期。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">价格数据已对上，但驱动因素（霍尔木兹局势）我没有 12/13–12/14 的一手报道。若局势再升级，上期已回吐的溢价可能回来。这是跟踪项。</span></p></article><article class="card"><h3 class="card-title">英伟达：出口收紧压力与“只租不售”</h3><p class="field-row"><span class="field-label">事件</span>据 Washington Post 经 Newsquawk，两党参议员将敦促 Lutnick 立即收紧对英伟达芯片出口，包括撤销部分对华和东南亚许可。黄仁勋宣布对海外区域云提供商转为“只租不售”，从 Vera Rubin 开始，StoneX 估算可能使 FY2028 收入减少约 $24.6B（3.3%），来自 BigGo 转述。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>英伟达、AMD、Broadcom、Marvell、东南亚云与数据中心、国产 AI 芯片链。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">议员行动属于信号，不是规则。“只租不售”的收入影响是单一估算，而且来源是聚合站。我没找到一篇确认日期的英伟达近期股价报道（搜索混有 2024–2025 的旧稿，这类“英伟达暴跌”的标题极易串期），所以不引用具体跌幅。</span></p></article><article class="card"><h3 class="card-title">AI 模型：GPT-6.3 Astra（12/11）</h3><p class="field-row"><span class="field-label">事件</span>BuildFastWithAI 称 OpenAI 于 12/11 发布 GPT-6.3 Astra，称其为本周最大 AI 发布。此外 OpenAI 自研芯片与 Broadcom 的合作（12/3 报道）属于背景，不是本周新消息。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>微软、AI 应用层软件、算力与电力。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">只有聚合博客一个来源，我没有看到主流财经媒体的确认或市场反应数据。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">鹰派 Fed → 金银比抬升</h3><div class="chain-flow"><span class="chain-node">Fed 加息加指引</span><span class="chain-arrow">→</span><span class="chain-node">美元走强</span><span class="chain-arrow">→</span><span class="chain-node">金价回落</span><span class="chain-arrow">→</span><span class="chain-node">银价跌更多</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">金银比上升</span></div><p class="field-row"><span class="field-label">逻辑</span>加息和 2027 年再加两次的指引推高实际利率和美元，压制不生息的黄金。白银既有贵金属属性也有工业属性，市值更小，波动更大，所以同样的冲击下周跌幅约 5%，是黄金 1.7% 的近 3 倍。这符合白银的高贝塔特征。方向是双向的：若利率预期回落，白银反弹也会更猛。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">本轮冲击已经在一周内兑现。后续取决于 ECB/BoE/BoJ 周的美元走势，以及 Kitco 提到的 $3,500 下探位。</span></p></article><article class="card" style="--accent-light:#eb6834;--accent-dark:#d95926"><h3 class="card-title">出口收紧 → 英伟达收入结构变化 → 替代供应商</h3><div class="chain-flow"><span class="chain-node">议员施压出口</span><span class="chain-arrow">→</span><span class="chain-node">英伟达转“只租不售”</span><span class="chain-arrow">→</span><span class="chain-node">海外收入确认方式变</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">定制芯片厂受益</span></div><p class="field-row"><span class="field-label">逻辑</span>若许可被撤销，英伟达在中国与东南亚的直接销售受限。“只租不售”把一次性硬件收入变成长期租赁收入，短期确认的收入减少。海外云厂商拿不到整机，可能转向 AMD 或 Broadcom 的定制方案。这是推演，没有任何一环已被财报或订单确认。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">逻辑成立但每一跳都缺硬数据，下一个验证点是商务部是否真的出新规则。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">白银的“放大镜”</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>同一场加息，黄金跌 1.7%，白银跌 5%。白银就像黄金的放大镜，涨的时候好看，跌的时候也一样清楚。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Même hausse de taux, l&#x27;or recule de 1,7 % et l&#x27;argent de 5 %. L&#x27;argent est la loupe de l&#x27;or : elle grossit les hausses comme les baisses." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Même hausse de taux, l&#x27;or recule de 1,7 % et l&#x27;argent de 5 %. L&#x27;argent est la loupe de l&#x27;or : elle grossit les hausses comme les baisses.</p></div></div></article><article class="card"><h3 class="card-title">上期的谜题解开了</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>上期我对不上的两个金价，$4,333 和 $3,833，其实是同一条下坡路的两个路标。不是数据坏了，是金价真的一路往下走。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Les deux cours de l&#x27;or qui ne collaient pas la dernière fois, 4 333 $ et 3 833 $, sont deux bornes sur la même pente. Pas de données défaillantes : l&#x27;or a bel et bien dévalé." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Les deux cours de l&#x27;or qui ne collaient pas la dernière fois, 4 333 $ et 3 833 $, sont deux bornes sur la même pente. Pas de données défaillantes : l&#x27;or a bel et bien dévalé.</p></div></div></article><article class="card"><h3 class="card-title">租，不卖</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>英伟达对海外云厂商改成“只租不售”。卖芯片是卖断，租芯片是收月租，监管看得更清楚，收入也要拖得更久才能入账。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Nvidia loue au lieu de vendre aux clouds étrangers. Vendre une puce, c&#x27;est encaisser tout de suite ; la louer, c&#x27;est un loyer étalé, et un régulateur qui voit mieux où elle va." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Nvidia loue au lieu de vendre aux clouds étrangers. Vendre une puce, c&#x27;est encaisser tout de suite ; la louer, c&#x27;est un loyer étalé, et un régulateur qui voit mieux où elle va.</p></div></div></article><article class="card"><h3 class="card-title">同一周四家央行</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>ECB、BoE 周四，BoJ 周五，市场预期三家都加息。这样同步收紧的一周很少见，全球资金成本可能一起抬一级。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="BCE et BoE jeudi, BoJ vendredi, et le marché attend trois hausses. Une telle synchronisation est rare : le coût du capital pourrait grimper d&#x27;un cran partout à la fois." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>BCE et BoE jeudi, BoJ vendredi, et le marché attend trois hausses. Une telle synchronisation est rare : le coût du capital pourrait grimper d&#x27;un cran partout à la fois.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>兑现/确认：</strong> Brent 周五结算 $84.77 获第二来源确认，周一早盘小幅回升。ECB 周四预期加息至 2.75% 也有多个来源支持，聚合站的“降息”说法属于离群。
+- <strong>上期疑点已解：</strong> 金价置信度可以恢复。$3,833（12/7 前后）与 $3,730（周五收盘）、$3,685（周一）连成一条线，Kitco 的 $4,000 以上是更早的 9–10 月价位。
+- <strong>修正上期：</strong> 上期写“Fed 本周加息一说来自 12/4 转载稿”。现在有来源称 Fed 已在 12/9 加息，所以这条已兑现，只是来源是二手的。
+- <strong>新增：</strong> 英伟达的议员施压、12/8 转运案、“只租不售”，以及 GPT-6.3 Astra。
+- <strong>仍未补齐：</strong> 10年期美债收益率、周五美股收盘、CME 对 ECB 的定价，以及 12/13–12/14 伊朗局势的主流媒体报道。
+- 花絮板块省略，本时段没有可核实的文化类条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (14)</summary><ol><li><a href="https://fortune.com/article/price-of-oil-12-14-2026" target="_blank" rel="noopener">Fortune: Current price of oil as of Dec. 14, 2026</a></li><li><a href="https://www.newsbreak.com/news/5068544486569-oil-price-today-brent-85-71-as-us-denies-iran-mine-claims" target="_blank" rel="noopener">NewsBreak: Oil Price Today, Brent $85.71 as US denies Iran mine claims</a></li><li><a href="https://fxempire.com/forecasts/article/wti-crude-oil-faces-80-retest-raises-short-risk-1652120" target="_blank" rel="noopener">FXEmpire: WTI crude oil faces $80 retest</a></li><li><a href="https://oilprice.com/oil-price-charts/" target="_blank" rel="noopener">OilPrice.com: Oil price charts</a></li><li><a href="https://admiralmarkets.com/education/articles/fundamental-analysys/ecb-decision-17-december-2026-preview" target="_blank" rel="noopener">Admiral Markets: ECB decision 17 December 2026 preview</a></li><li><a href="https://ic.com/blog/the-week-ahead-week-commencing-14-december-2026-ic" target="_blank" rel="noopener">IC: The Week Ahead, commencing 14 December 2026</a></li><li><a href="https://political.org/2026/12/13/ecb-bank-of-england-and-bank-of-japan-set-to-decide-on-rate-hikes-this-week-as-nvidia-slump-and-lutnick-hearing-test-markets/" target="_blank" rel="noopener">Political.org: ECB, BoE and BoJ set to decide this week</a></li><li><a href="https://fxstreet.com/news/gold-struggles-to-attract-buyers-amid-hawkish-fed-outlook-strong-us-dollar-202612141109" target="_blank" rel="noopener">FXStreet: Gold struggles to attract buyers amid hawkish Fed outlook</a></li><li><a href="https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main" target="_blank" rel="noopener">Kitco: Wall Street still split on gold&#x27;s near-term trajectory (12/11)</a></li><li><a href="https://fmvgold.com/the-week-in-metals-a-fed-hike-leaves-gold-down-1-7-and-silver-off-5/" target="_blank" rel="noopener">FMV Gold: The Week in Metals</a></li><li><a href="https://www.newsquawk.com/headlines/newsquawk-daily-us-equity-opening-news---anthropic-falls-ahead-of-post-ipo-lockup-expiry-senators-to-urge-lutnick-to-launch-nvda-chip-export-crackdown" target="_blank" rel="noopener">Newsquawk: Senators to urge Lutnick to launch NVDA chip export crackdown</a></li><li><a href="https://finance.biggo.com/news/3ff91d8f-e858-4dce-9704-abb816b81f61" target="_blank" rel="noopener">BigGo Finance: Nvidia shifts overseas GPUs to rent-only, no-sale</a></li><li><a href="https://www.buildfastwithai.com/blogs/ai-news-this-week-december-13-2026" target="_blank" rel="noopener">BuildFastWithAI: AI News This Week (Dec 13)</a></li><li><a href="https://gulfnews.com/world/mena/us-military-rejects-iranian-mine-strike-claims-says-hormuz-transit-lanes-remain-clear-1.500727648" target="_blank" rel="noopener">Gulf News: US military rejects Iranian mine-strike claims</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
