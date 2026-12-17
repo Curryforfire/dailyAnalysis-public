@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-17 18:14 CET &middot; 渲染于 2026-12-17 18:15</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>12/16收盘与欧央行结果仍未查到；12/15道指跌786点，英伟达较10月高点回撤超50%（单源）</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>欧央行 12/17 决议：未查到结果。</strong> 2026 年的会议日程确认今天有会（欧洲时间 15:30 公布，来自 Morningstar 瑞典语页面的日程表）。搜索返回的全是 2025 年 12 月 18 日的旧稿（当时存款利率 2.00% 不变），与今年无关，不能引用。</li><li><strong>12/15 美股的补充数字（摘要，单源）：</strong> 道指 12/14 收 48,499.55（−494.33 点），12/15 跌 786.04 点收 47,713.51，两者相减刚好吻合。道指和纳指年内转为负收益。摘要称批发通胀高于预期，盖过了 Oracle 的利好。</li><li><strong>英伟达（单源，需核实）：</strong> 一条摘要称英伟达较 10 月初的历史收盘高点已回撤 50.2%。这是很大的数字，我没有打开原文核对，也没有确认是否指同一天的收盘。</li><li><strong>油价继续走低（低置信度）：</strong> Kalshi 页面显示 12/15 Brent 约 83.32 美元（24 小时 −1.9%，一周低点），12/11 约 83.80 美元。这不是官方结算价。12/9 的结算价 89.70 美元（路透摘要）是更可靠的参考。</li><li><strong>金价（低置信度）：</strong> Kalshi 显示 12/11 约 3,725 美元。另有一条摘要称 12/10 金价跌近 2%，原因是美联储加息。这条来源是 beinsure.com，我没有核实，但它与上期提到的&quot;加息路径上移&quot;方向一致。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">通胀数据压过 Oracle 利好，AI 板块回撤</h3><p class="field-row"><span class="field-label">事件</span>12/15 批发通胀高于预期，美股三大指数收跌，Oracle 涨 10.5% 没能带动板块（摘要，美东 12/15 收盘）。一条摘要称英伟达已较高点回撤约一半（单源）。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>AI 芯片（英伟达、博通）、超大规模云厂商、数据中心电力、高估值成长股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">通胀偏高、利率路径上移会压缩长久期成长股的估值，这个逻辑成立。但我没有 12/16 的收盘数据，无法判断是继续下跌还是反弹。如果英伟达回撤 50% 属实，那么相当一部分估值调整可能已经发生，这时更像【已Price in】。这点要等原文核实。</span></p></article><article class="card"><h3 class="card-title">油价回落到 83 美元附近</h3><p class="field-row"><span class="field-label">事件</span>12/15 Brent 约 83.3 美元，12/9 为 89.70 美元，六天跌约 7%（Kalshi 页面 + 路透摘要，两者口径不同）。另一条摘要称&quot;战争风险消退、供应回归&quot;，Brent 跌向 85 美元（FXEmpire，日期未核实）。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>油气生产商、油服、航空、化工、通胀预期。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">油价回落会降低通胀压力，对冲一部分加息担忧，但 12/15 的能源股下跌已经反映了一部分。霍尔木兹局势是否真的缓和，我没有可靠来源，不能确定。</span></p></article><article class="card"><h3 class="card-title">欧央行决议（结果未查到）</h3><p class="field-row"><span class="field-label">事件</span>今天 15:30 公布，我没有找到结果。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>欧元、欧债收益率、欧洲银行股、黄金。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">结果未知，不预判方向。若美联储已加息而欧央行没有跟随，欧美利差会扩大，欧元承压。这是推演，不是已确认的事。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">通胀超预期 → 利率路径 → 成长股估值</h3><div class="chain-flow"><span class="chain-node">批发通胀偏高</span><span class="chain-arrow">→</span><span class="chain-node">加息预期上移</span><span class="chain-arrow">→</span><span class="chain-node">长久期资产折价</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">AI 龙头回撤</span></div><p class="field-row"><span class="field-label">逻辑</span>批发价格是消费通胀的先行指标，数据偏高让市场认为央行要更久保持高利率。折现率上升时，盈利集中在远期的 AI 成长股估值下降最快，这解释了 Oracle 订单大增却没能带动板块。油价回落是反向力量，它能压低运输与能源成本，缓解通胀担忧。以上是我的推演，没有来源直接证实这一条因果。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">逻辑成立，但缺少 12/16–12/17 的价格数据验证传导是否还在继续。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">数字对得上，才敢用</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>道指 12/14 收 48,499.55，12/15 跌 786.04 点，刚好是 47,713.51。几个来源的数字能互相对上，比单个来源写得多漂亮更让人放心。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le Dow a clôturé à 48 499,55 le 14 décembre, puis a perdu 786,04 points pour finir à 47 713,51 le 15. Quand les chiffres de plusieurs sources s&#x27;emboîtent, on peut leur faire confiance." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le Dow a clôturé à 48 499,55 le 14 décembre, puis a perdu 786,04 points pour finir à 47 713,51 le 15. Quand les chiffres de plusieurs sources s&#x27;emboîtent, on peut leur faire confiance.</p></div></div></article><article class="card"><h3 class="card-title">好消息遇上高利率</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>Oracle 拿到 420 亿美元合同，股价涨了 10.5%，大盘还是跌。市场这几天不看你赚多少，更看利率会停在哪儿。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Oracle décroche 42 milliards de dollars de contrats et grimpe de 10,5 %, mais le marché baisse quand même. En ce moment, ce qui compte, c&#x27;est où s&#x27;arrêteront les taux, pas combien on gagne." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Oracle décroche 42 milliards de dollars de contrats et grimpe de 10,5 %, mais le marché baisse quand même. En ce moment, ce qui compte, c&#x27;est où s&#x27;arrêteront les taux, pas combien on gagne.</p></div></div></article><article class="card"><h3 class="card-title">油价一周掉了七个点</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>Brent 从 12/9 的 89.70 美元滑到 12/15 的约 83 美元，对通胀是好事，对产油国和能源股则不然。同一个数字，两边看到的是相反的故事。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le Brent est passé de 89,70 dollars le 9 décembre à environ 83 le 15. C&#x27;est une bonne nouvelle pour l&#x27;inflation, beaucoup moins pour les pétrolières. Le même chiffre raconte deux histoires opposées." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le Brent est passé de 89,70 dollars le 9 décembre à environ 83 le 15. C&#x27;est une bonne nouvelle pour l&#x27;inflation, beaucoup moins pour les pétrolières. Le même chiffre raconte deux histoires opposées.</p></div></div></article><article class="card"><h3 class="card-title">腰斩的龙头（待核实）</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>如果英伟达真的比 10 月高点跌了一半，那它已经从&quot;买不起&quot;变成&quot;该不该买&quot;。但这个数字我只在一条摘要里见过，得先确认。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Si Nvidia a vraiment perdu la moitié de sa valeur depuis son sommet d&#x27;octobre, on passe de « trop cher » à « faut-il acheter ? ». Mais je n&#x27;ai vu ce chiffre que dans un seul extrait, il faut le vérifier." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Si Nvidia a vraiment perdu la moitié de sa valeur depuis son sommet d&#x27;octobre, on passe de « trop cher » à « faut-il acheter ? ». Mais je n&#x27;ai vu ce chiffre que dans un seul extrait, il faut le vérifier.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>新增：</strong> 12/14 道指收盘 48,499.55（−494.33 点），与 12/15 的数字对得上。道指和纳指年内转负。批发通胀偏高被列为 12/15 的下跌原因之一。12/15 Brent 约 83.3 美元（低置信度）。12/10 金价跌近 2% 与美联储加息的说法（单源）。英伟达回撤 50.2%（单源）。
+- <strong>仍未找到：</strong> 12/16 美股收盘、12/17 欧央行结果、12/16–12/17 的油价和金价。
+- <strong>上期的提示（Oracle 利好是否扩散到同类公司）：</strong> 12/15 的数据显示没有扩散，纳指仍然收跌。12/16 的走势仍未知。
+- <strong>上期的油价参考（12/9 约 89.7 美元）：</strong> 这期有更新的数据点，约 83 美元，方向向下。
+- 花絮板块省略，本时段没有可核实的文化类条目。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (9)</summary><ol><li><a href="https://global.morningstar.com/sv/ekonomi/ecb-behller-rntorna-ofrndrade-vid-sista-mtet-2025" target="_blank" rel="noopener">Morningstar: ECB holds rates in last meeting of 2025 (2026 date list in Swedish edition)</a></li><li><a href="https://www.staradvertiser.com/2026/12/15/breaking-news/dow-drops-786-points-as-energy-shares-weigh-despite-oracle-rally/" target="_blank" rel="noopener">Honolulu Star-Advertiser: Dow drops 786 points as energy shares weigh despite Oracle rally</a></li><li><a href="https://finviz.com/news/433929/stocks-stumble-again-as-dow-nasdaq-turn-red-for-2026" target="_blank" rel="noopener">Finviz: Stocks stumble again as Dow, Nasdaq turn red for 2026</a></li><li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-monday-12142026-nid14122026/" target="_blank" rel="noopener">La Nación: How major US stock indexes fared Monday, 12/14/2026</a></li><li><a href="https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-028-lower-at-usd-8201bbl-brent-g7-settles-usd-105-lower-at-usd-8970bbl" target="_blank" rel="noopener">Newsquawk: Crude wrap, Brent settles $1.05 lower at $89.70</a></li><li><a href="https://kalshi.com/markets/kxbrentd/event/kxbrentd-26dec1517" target="_blank" rel="noopener">Kalshi: Brent crude oil price, Dec 15, 2026</a></li><li><a href="https://www.fxempire.com/forecasts/article/brent-crude-oil-falls-to-85-as-war-risk-fades-and-supply-returns-1652431" target="_blank" rel="noopener">FXEmpire: Brent crude falls to 85 as war risk fades</a></li><li><a href="https://kalshi.com/markets/kxgoldevent/gold-at-9-30am-et-ecb-decision/kxgoldevent-17dec260930" target="_blank" rel="noopener">Kalshi: Gold at 9:30am ET, ECB decision</a></li><li><a href="https://beinsure.com/news/gold-prices-fall-as-fed-rate-hike-pressures-precious-metals/" target="_blank" rel="noopener">Beinsure: Gold prices fall as Fed rate hike pressures precious metals</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
