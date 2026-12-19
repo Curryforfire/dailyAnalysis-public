@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-19 19:52 CET &middot; 渲染于 2026-12-19 19:56</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>日银12/18加息至1.5%、7比2通过，植田未给下步时点，美元兑日元升至约162；美股、油金12/18收盘仍缺</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>日本央行：</strong> 12/18加息25bp至1.5%，为1995年以来最高，今年第三次加息，7比2通过，两名委员主张按兵不动（tradingnews、tekedia，均为二手）。</li><li><strong>日元：</strong> 决议后日元先升，USD/JPY一度跌到约160.77。植田开始发言后日元转弱，收盘附近约162（tradingnews、FXStreet）。</li><li><strong>植田表态：</strong> 称汇率是央行判断的核心，今年之后的加息节奏和幅度取决于日元走势，未给下次加息时点，也没有固定节奏（SRN转述路透）。</li><li><strong>分析师看法：</strong> 这次加息已被充分预期，没有鹰派意外。Fitch预计大致每季度加息一次，而非1月连续加息（tekedia，二手）。</li><li><strong>油价：</strong> 能确认的最新结算是12/11布油84.77美元，较10/30的117.64美元高点低约28%。12/14有伊朗称在霍尔木兹海峡油轮触雷、美方否认的消息（搜索摘要，日期以摘要为准）。12/18没有结算数据。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">日本央行加息至1.5%，日元不升反贬</h3><p class="field-row"><span class="field-label">事件</span>12/18日银加息25bp至1.5%，决议后日元短暂走强，随后因植田的谨慎表态回吐，USD/JPY收在约162附近（tradingnews、FXStreet、SRN，12/18）。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>日元交叉盘、日本银行股、日债收益率、日元套利交易、日本出口股、日本进口成本（能源）。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">加息会前已被广泛预期，决议后日元的&quot;先涨后跌&quot;是典型的&quot;利好兑现&quot;反应。真正的变量转为汇率本身：USD/JPY在162附近，若继续上行，更容易触发官方干预的讨论。这一点是我的推断，来源中没有看到干预表态。</span></p></article><article class="card"><h3 class="card-title">美元兑日元逼近162：后续路径</h3><p class="field-row"><span class="field-label">事件</span>USD/JPY约162，12/17前后一度突破162（FXStreet预览，日期未能核实）。植田把汇率放在政策判断的核心位置。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>日本出口股（汽车、机械）、日本进口商、亚洲货币、美日利差交易。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">日银一边加息一边日元仍贬，说明利差和美元强势仍是主导。如果1月美国加息预期（上期转述约83%，未核实原文）继续升温，日元压力可能没有完全体现。这是逻辑推断，不是已确认的信号。</span></p></article><article class="card"><h3 class="card-title">黄金：缺12/18数据，只能维持上期判断</h3><p class="field-row"><span class="field-label">事件</span>我能确认的是12/9金价约3,784美元（路透经Kitco，盘中），上期的12/16跌至3,638美元（Nation Thailand）。这次没有找到12/17之后的数据。另有摘要给出约4,285美元和油价高于100美元的描述，与上述价格差距过大，日期不明，不采信。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>美元指数、美债收益率、黄金与白银、金矿股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">沿用上期判断（12/10到12/16已有两轮明确下跌）。没有新数据，不增加新结论。</span></p></article><article class="card"><h3 class="card-title">油价：从高点回落，但供给风险仍在</h3><p class="field-row"><span class="field-label">事件</span>布油12/11结算84.77美元，为8月以来最低结算价，较10/30的117.64美元高点回落约28%。12/14伊朗称油轮在霍尔木兹触雷、美方否认，布油随后高开（均为搜索摘要）。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>油气上游、航运与航运保险、航空、通胀预期。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">海峡&quot;触雷&quot;属于双方说法不一的单一消息，容易引发短线波动。12/15之后的结算价我仍没有确认（上期12/15为83.17美元，12/17的88美元是聚合页盘中价），在拿到结算数据前不宜当趋势。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">日银加息 → 日元不升 → 干预风险 → 全球套利平仓</h3><div class="chain-flow"><span class="chain-node">日银加息1.5%</span><span class="chain-arrow">→</span><span class="chain-node">日元仍贬值</span><span class="chain-arrow">→</span><span class="chain-node">官方干预压力</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">套利交易平仓风险</span></div><p class="field-row"><span class="field-label">逻辑</span>日银加息本意是缓解日元疲软，但植田没给下步时点，市场认为这次是&quot;已兑现&quot;，日元反而回吐涨幅，USD/JPY逼近162。汇率越贬，日本进口成本和官方表态压力越大，历史上日本在类似水平出现过干预，所以干预风险上升。若真有干预，日元急升，借日元买高收益资产的套利仓位可能被迫平仓，波及股票和新兴市场资产。最后两跳是历史经验的逻辑外推，本期没有看到干预发生的证据。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">前两跳有数据支撑，后两跳属于条件推演，要看USD/JPY是否继续上行，以及日本官员的措辞变化。</span></p><p>其余链条（油价、黄金）缺少确认数据，不推演。</p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">加息了，日元却没涨</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>日银升到1.5%，创1995年以来新高，日元却先涨后跌，收在162附近。就像放了一场早已预告的烟花，大家早看完了，反而在等下一场。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La BoJ monte à 1,5 %, un record depuis 1995, mais le yen retombe vers 162 pour un dollar. Le feu d&#x27;artifice était annoncé depuis des semaines, et tout le monde guette déjà le prochain." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La BoJ monte à 1,5 %, un record depuis 1995, mais le yen retombe vers 162 pour un dollar. Le feu d&#x27;artifice était annoncé depuis des semaines, et tout le monde guette déjà le prochain.</p></div></div></article><article class="card"><h3 class="card-title">7比2的分歧</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>九名委员里有两人投了反对票，主张不加息。加息本身不稀奇，这点分歧倒说明央行内部对继续加有顾虑。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Deux membres sur neuf ont voté contre la hausse. La décision elle-même n&#x27;a rien de surprenant, mais ce désaccord montre que la banque n&#x27;est pas unanime sur la suite." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Deux membres sur neuf ont voté contre la hausse. La décision elle-même n&#x27;a rien de surprenant, mais ce désaccord montre que la banque n&#x27;est pas unanime sur la suite.</p></div></div></article><article class="card"><h3 class="card-title">汇率成了央行的&quot;方向盘&quot;</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>植田说汇率会影响加息的快慢。也就是说，日本央行现在不只看物价和经济，还要盯着日元的脸色。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Ueda dit que le taux de change guidera le rythme des hausses. Autrement dit, la BoJ ne regarde plus seulement les prix : elle surveille aussi l&#x27;humeur du yen." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Ueda dit que le taux de change guidera le rythme des hausses. Autrement dit, la BoJ ne regarde plus seulement les prix : elle surveille aussi l&#x27;humeur du yen.</p></div></div></article><article class="card"><h3 class="card-title">油价：28%的回撤，一条消息就能搅动</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>布油从10月底的117.64美元一路回落到约85美元，跌了大约28%。但海峡&quot;触雷&quot;的说法一出，价格就高开，而美方立刻否认。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le Brent est passé de 117,64 dollars fin octobre à environ 85 dollars, soit près de 28 % de baisse. Mais une rumeur de mines dans le détroit d&#x27;Ormuz, aussitôt démentie par Washington, a suffi à le faire rebondir." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le Brent est passé de 117,64 dollars fin octobre à environ 85 dollars, soit près de 28 % de baisse. Mais une rumeur de mines dans le détroit d&#x27;Ormuz, aussitôt démentie par Washington, a suffi à le faire rebondir.</p></div></div></article><article class="card"><h3 class="card-title">搜索里的日期陷阱，这次是黄金</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>同一批搜索里，金价一会儿是3,784美元，一会儿是4,285美元。两个数字相差500多美元，只可能来自不同年份，所以我都不敢用。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Dans les mêmes recherches, l&#x27;or valait tantôt 3 784 dollars, tantôt 4 285. Un écart de plus de 500 dollars, forcément issu d&#x27;années différentes : je n&#x27;ai retenu aucun des deux chiffres sans date." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Dans les mêmes recherches, l&#x27;or valait tantôt 3 784 dollars, tantôt 4 285. Un écart de plus de 500 dollars, forcément issu d&#x27;années différentes : je n&#x27;ai retenu aucun des deux chiffres sans date.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>已补上的缺口：</strong> 日银12/18结果确认，加息25bp至1.5%，7比2通过。上期预期加息至1.5%的判断应验，细节（投票比例、日元反应）为二手来源。
+- <strong>上期线索的验证：</strong> 上期把日银列为【可能滞后】，因为结果未知。现在看，日元的反应是&quot;先升后贬&quot;，更接近&quot;已兑现&quot;，所以日银这一条应改为【已Price in】，转而关注USD/JPY在162附近的路径。
+- <strong>仍未找到：</strong> 美股12/18收盘、12/18油价结算、12/18金价、英伟达最新价格、AI芯片出口政策的2026年12月新进展。美国加息概率约83%仍是上期的转述，本期没有新的核实。
+- <strong>下一期优先：</strong> 12/18美股收盘、12/18布油和现货金、日本官员对汇率的表态，以及12/23的PCE/GDP。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (8)</summary><ol><li><a href="https://www.fxstreet.com/news/boj-takes-rates-to-a-31-year-high-and-the-yen-falls-202612182245" target="_blank" rel="noopener">BoJ takes rates to a 31-year high, and the Yen falls (FXStreet)</a></li><li><a href="https://www.tradingnews.com/news/usd-jpy-holds-161-40-after-boj-1-5-hike-ueda-silence-puts-162-25-usd-target-in-play" target="_blank" rel="noopener">USD/JPY Holds 161.40 After BoJ&#x27;s 1.5% Hike (TradingNews)</a></li><li><a href="https://www.tekedia.com/yen-pares-gains-as-uedas-cautious-tone-tempers-expectations-for-faster-boj-rate-hikes/" target="_blank" rel="noopener">Yen pares gains as Ueda&#x27;s cautious tone tempers expectations (Tekedia)</a></li><li><a href="https://srnnews.com/bank-of-japan-to-raise-rates-to-31-year-high-signal-more-hikes/" target="_blank" rel="noopener">Bank of Japan raises rates to 31-year high, signals more hikes (SRN News)</a></li><li><a href="https://investinglive.com/technical-analysis/morning-kickstart-boj-hikes-rates-the-usd-is-mixed-and-stocks-mixed-too/" target="_blank" rel="noopener">Morning Kickstart: BOJ hikes rates (investingLive)</a></li><li><a href="https://financefeeds.com/oil-price-today-brent-84-77-sunday-futures-reopen-lowest-settle-since-august-bull-90-bear-79/" target="_blank" rel="noopener">Oil Price Today: Brent $84.77, Lowest Settle Since August (FinanceFeeds)</a></li><li><a href="https://www.kitco.com/news/off-the-wire/2026-12-09/gold-gains-dollar-takes-breather-investors-await-fed-verdict" target="_blank" rel="noopener">Gold gains as dollar takes a breather, investors await Fed verdict (Kitco)</a></li><li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/" target="_blank" rel="noopener">How major US stock indexes fared Friday 12/11/2026 (La Nación)</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
