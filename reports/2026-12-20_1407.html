@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-20 14:07 CET &middot; 渲染于 2026-12-20 14:08</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>周日休市,本期没搜到12/19收盘、油金价和新的AI芯片政策,无可核实增量,沿用上期结论</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>美股:</strong> 未找到12/19收盘数据。最后确认的是12/18收盘:标普500收7,301.33,纳指周涨约5.5%(上期,二手来源)。</li><li><strong>大宗商品:</strong> 没有可核实的12/19布油结算和金价。最后确认的仍是12/11布油84.77美元、12/9金价约3,784美元。</li><li><strong>AI芯片政策:</strong> 搜索只返回2025年至2026年初的H20、H200对华出口背景,没有12月新进展。</li><li><strong>日程:</strong> 下周关注12/22开盘后的指数和日元,以及12/23的PCE/GDP(沿用上期线索,本期未核实)。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">美股延续12/18的强势,但12/19无数据</h3><p class="field-row"><span class="field-label">事件</span>** 本期没有找到12/19收盘的可靠报道,不推断周五走势。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 大型科技股、半导体、指数ETF。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">(沿用上期)—— 纳指一周涨5.5%后边际赔率下降,节前流动性偏低也会放大波动。这是上期的判断,本期没有新数据来验证或推翻。</span></p></article><article class="card"><h3 class="card-title">油价与黄金:数据冲突,不下结论</h3><p class="field-row"><span class="field-label">事件</span>** 搜索摘要里的2026年油金数据点,日期不明,或与上期已确认数据差距很大,无法拼成一条可靠的时间线。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">(沿用上期)—— 不增加新结论。如果后续能核实布油确实处于100美元以上,上期的84.77美元就需要重新核对,这是下一期要查的。</span></p></article><article class="card"><h3 class="card-title">AI芯片出口政策:无新增</h3><p class="field-row"><span class="field-label">事件</span>** 搜到的内容是H200对华出口附条件放行(约2026年1月,含向美国政府缴纳25%费用的安排)等旧闻,不是本时段进展。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">这一政策逻辑已被市场交易过一轮。本期没有新的政策动作,不重复播报。</span></p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">本期不展开新链条</h3><div class="chain-flow"><span class="chain-node">沿用上期&quot;日银加息</span><span class="chain-arrow">→</span><span class="chain-node">日元仍贬</span><span class="chain-arrow">→</span><span class="chain-node">干预压力</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">套利平仓&quot;</span></div><p class="field-row"><span class="field-label">逻辑</span>本期没有搜到12/18之后的日元走势或日本官员表态,新增数据不足以支撑推演。周末休市,要等周一亚洲开盘才有新的价格信号。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">条件推演,要等USD/JPY在162附近的下一步走势。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">周末的&quot;空白页&quot;</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>周日的市场像一场按了暂停的球赛,比分停在周五,但球员都在场边热身。真正的新消息,要等周一开盘哨响。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le dimanche, le marché est comme un match en pause : le score est figé, mais les joueurs s&#x27;échauffent en bord de terrain. Les vraies nouvelles viendront au coup de sifflet de lundi." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le dimanche, le marché est comme un match en pause : le score est figé, mais les joueurs s&#x27;échauffent en bord de terrain. Les vraies nouvelles viendront au coup de sifflet de lundi.</p></div></div></article><article class="card"><h3 class="card-title">数据冲突本身就是信号</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>同一个月里,搜到的布油价格一个是85美元,一个是100多美元。两个数字不可能同时是&quot;这周的价格&quot;,遇到这种情况,先查日期,再谈行情。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Deux prix du Brent dans la même recherche, l&#x27;un autour de 85 dollars, l&#x27;autre au-dessus de 100. Ils ne peuvent pas décrire la même semaine : on vérifie d&#x27;abord la date, on commente ensuite." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Deux prix du Brent dans la même recherche, l&#x27;un autour de 85 dollars, l&#x27;autre au-dessus de 100. Ils ne peuvent pas décrire la même semaine : on vérifie d&#x27;abord la date, on commente ensuite.</p></div></div></article><article class="card"><h3 class="card-title">旧政策不是新闻</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>对华芯片出口的&quot;附条件放行&quot;已经是几个月前的故事。市场早就消化过,再拿出来当新闻,就像把去年的天气预报当成明天的。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;autorisation conditionnelle des puces vers la Chine date de plusieurs mois et le marché l&#x27;a déjà digérée. La ressortir comme une nouveauté, c&#x27;est lire la météo de l&#x27;an dernier pour demain." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;autorisation conditionnelle des puces vers la Chine date de plusieurs mois et le marché l&#x27;a déjà digérée. La ressortir comme une nouveauté, c&#x27;est lire la météo de l&#x27;an dernier pour demain.</p></div></div></article><article class="card"><h3 class="card-title">节前的薄流动性</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>圣诞前一周成交往往偏清淡,一笔不大的订单也可能让价格抖一下。涨跌幅看着大,不一定说明观点变了。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La semaine avant Noël, les volumes sont souvent minces et un ordre modeste peut faire bouger les cours. Une grosse variation ne signifie pas forcément un changement d&#x27;avis. (这是我的经验判断,不是来源结论。)" aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La semaine avant Noël, les volumes sont souvent minces et un ordre modeste peut faire bouger les cours. Une grosse variation ne signifie pas forcément un changement d&#x27;avis. (这是我的经验判断,不是来源结论。)</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>没有实质新增:</strong> 上期的美股12/18收盘、四巫日、日银与日元等结论保持不变,本期没有新数据来验证或推翻。
+- <strong>仍未找到:</strong> 12/19美股收盘、12/18和12/19的布油结算与金价、日本官员对162附近汇率的表态、AI芯片出口的2026年12月新进展。
+- <strong>新增的疑点:</strong> 搜索摘要里出现了与上期不一致的油金数据点(布油100美元以上、金价约4,176至4,346美元)。我无法确认日期,也没采用。下一期应直接核实12/19的布油和金价,看是否需要修正上期的84.77美元和约3,784美元。
+- <strong>下一期优先:</strong> 12/22周一开盘后的指数和日元,12/23的PCE/GDP,Anthropic纳入纳指100的官方信息,12/19的油金收盘价。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成,仅供研究参考,不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (5)</summary><ol><li><a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-10162026-nid16102026/" target="_blank" rel="noopener">How major US stock indexes fared Friday 10/16/2026 (La Nación)</a></li><li><a href="https://digg.com/world-business/lnj90n64" target="_blank" rel="noopener">Brent crude down 0.95%, gold up 1.94% in September 18 commodities update (Digg)</a></li><li><a href="https://informaconnect.com/igm/article/oil-retreats-from-five-month-high-gold-steadies-as-fed-rate-hike-bets-fade/" target="_blank" rel="noopener">Oil retreats from five month high, gold steadies as Fed rate hike bets fade (IGM)</a></li><li><a href="https://www.nbcnews.com/world/asia/us-approves-nvidia-h200-chip-exports-china-conditions-rcna253948" target="_blank" rel="noopener">US approves Nvidia H200 chip exports to China with conditions (NBC News)</a></li><li><a href="https://www.foxbusiness.com/politics/trump-administration-greenlights-nvidia-ai-chip-exports-china" target="_blank" rel="noopener">Trump administration greenlights Nvidia AI chip exports to China (Fox Business)</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
