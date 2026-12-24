@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-24 12:09 CET &middot; 渲染于 2026-12-24 12:26</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>特朗普批芯片法案、称只需限制Blackwell，约1/1见分晓；台股收涨2.1%</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>芯片法案：</strong> 特朗普公开批评但未表态是否否决，多数报道称期限为1/1。</li><li><strong>休战落定：</strong> 中方确认延至2027/7/10，同时重申对芯片限制的警告。</li><li><strong>台股反弹：</strong> 加权指数收涨2.06%至38,040.02，台积电涨2.66%至NT$2,120。</li><li><strong>帝国品牌：</strong> Altria与日本烟草报出£40“最终价”，董事会有意推荐，正式要约原定今天18:00 CET前给出。</li><li><strong>俄乌停火：</strong> 48小时圣诞停火今天生效，此前一天的袭击造成至少20人死亡。</li><li><strong>油价：</strong> 布油02:04 CET报$90.34（-0.3%），未找到可核实的午间报价。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">芯片出口管制法案悬在白宫</h3><p class="field-row"><span class="field-label">事件</span>** 特朗普约12/22–23对《华尔街日报》表示，法案可能引发贸易战、伤害芯片股和农产品出口，主张只限制Blackwell及更先进芯片。众院以331-0通过，参院一致通过。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达、AMD、半导体设备、台韩芯片股、稀土、美国农产品。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">：结果是二元的，节日流动性下未必定价充分。不作为是否自动成法存在争议：有观点认为国会休会可构成口袋否决，也有观点认为不成立。个别媒体把期限算作1/2。</span></p></article><article class="card"><h3 class="card-title">中方确认休战延期</h3><p class="field-row"><span class="field-label">事件</span>** 中国商务部周四确认延长六个月，称双方将继续通过经贸磋商机制沟通（SCMP、France24）。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 亚洲股指、人民币、大豆、对华敞口大的工业股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">：延期本身周三已由美方宣布。芯片法案和稀土反制仍未解决。</span></p></article><article class="card"><h3 class="card-title">英伟达评级下调（补记，12/22）</h3><p class="field-row"><span class="field-label">事件</span>** 标普将英伟达长期评级由AA下调至AA-，展望负面，理由是内控与高管监督缺陷、潜在出口违规和调查。当天股价跌逾4%。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 英伟达及其信用利差、AI服务器供应链、台股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">（指降级本身）：股价和CDS当时已反应，评级仍属高等级。负面展望下的后续调查结果没有定价完的把握。</span></p></article><article class="card"><h3 class="card-title">Intel拿到中国AI芯片意向（补记，12/22）</h3><p class="field-row"><span class="field-label">事件</span>** 路透称字节、阿里、腾讯等意向采购逾200万颗Crescent Island推理芯片，约$160亿–220亿。尚无确认订单（另有消息源说法不同），量产预计2027年二季度。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** Intel、中国云厂商、推理芯片供应链、国产替代链。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">：靠匿名信源，Intel未公布，出口管制走向还可能改变可交付性。</span></p></article><article class="card"><h3 class="card-title">帝国品牌收购进入最后关口</h3><p class="field-row"><span class="field-label">事件</span>** 报价£40现金，连股息近£42。董事会表示“有意推荐”，但以正式要约等条件为前提。今早股价涨约5%。有一处报道称收购委员会已同意延期，我没能核实新期限。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 帝国品牌、Altria、日本烟草、欧洲烟草股、Logista。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">：最终价已公开，剩下主要是能否落实的交易风险，向上空间有限。</span></p></article><article class="card"><h3 class="card-title">圣诞停火与油价</h3><p class="field-row"><span class="field-label">事件</span>** 俄乌48小时停火今天生效（半岛电视台）。泽连斯基12/18称新年后可能在阿布扎比再谈。油市方面，特朗普暂不打击伊朗、美国库存上升和利比亚复供压低油价。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 能源股、军工、欧洲股指、航运、航空。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">：节日停火不等于和平进展，俄方近期条件趋硬。霍尔木兹航运风险仍在，薄市中消息容易放大波动。</span></p><p class="field-row"><span class="field-label">贵金属</span>金价约$3,630–3,660，银价约$41–42.7，各源差异较大，不单独分析。*</p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">芯片法案到稀土链</h3><div class="chain-flow"><span class="chain-node">法案生效</span><span class="chain-arrow">→</span><span class="chain-node">对华芯片收紧</span><span class="chain-arrow">→</span><span class="chain-node">中方稀土反制</span><span class="chain-arrow">→</span><span class="chain-node">磁材供应紧张</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">汽车军工承压</span></div><p class="field-row"><span class="field-label">逻辑</span>法案一旦成法，对华芯片许可会收紧，并增加位置验证等要求。路透此前称，中方在考虑以稀土出口限制甚至禁令回应。磁材依赖中国稀土，断供会传到电机、汽车和军工生产。反过来，若法案搁浅，这条链大概率暂停，稀土溢价继续回落。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">：后四跳都取决于1月初前后的决定，目前尚未发生。</span></p></article><article class="card" style="--accent-light:#eb6834;--accent-dark:#d95926"><h3 class="card-title">英伟达缺口链</h3><div class="chain-flow"><span class="chain-node">英伟达暂停对华发货</span><span class="chain-arrow">→</span><span class="chain-node">中国云厂缺算力</span><span class="chain-arrow">→</span><span class="chain-node">转向Intel意向</span><span class="chain-arrow">→</span><span class="chain-node">2027年放量</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">供应格局生变</span></div><p class="field-row"><span class="field-label">逻辑</span>报道称英伟达暂停向中国发运RTX Pro 5500，留下推理算力缺口。中国大厂因此向Intel表达采购意向。若意向变订单、许可放行且量产顺利，Intel的AI芯片收入和国产芯片面对的竞争都会改变。任何一环落空，链条就断。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">：没有确认订单，交付还要等到2027年。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">全票通过，总统犹豫</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>国会331比0，一张反对票都没有，白宫却还在说“再看看”。满场举手，只等一支笔。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="331 voix contre zéro au Congrès, et le président répond « on verra ». Toute la salle a levé la main, il ne manque qu&#x27;un stylo." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>331 voix contre zéro au Congrès, et le président répond « on verra ». Toute la salle a levé la main, il ne manque qu&#x27;un stylo.</p></div></div></article><article class="card"><h3 class="card-title">过山车两天</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>台股前一天掉了近1,400点，今天捡回约770点。停战书递过来，摔疼的地方揉回了一半多。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Près de 1 400 points perdus à Taipei, environ 770 repris le lendemain. La trêve a mis un pansement sur un peu plus de la moitié de la bosse." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Près de 1 400 points perdus à Taipei, environ 770 repris le lendemain. La trêve a mis un pansement sur un peu plus de la moitié de la bosse.</p></div></div></article><article class="card"><h3 class="card-title">出问题的不是钱</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>英伟达被降级，标普挑的不是赚钱能力，而是管不管得住自己。钱柜是满的，门锁被打了差评。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Si S&amp;P dégrade Nvidia, ce n&#x27;est pas faute d&#x27;argent, c&#x27;est faute de garde-fous. Le coffre est plein, mais on doute de la serrure." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Si S&amp;P dégrade Nvidia, ce n&#x27;est pas faute d&#x27;argent, c&#x27;est faute de garde-fous. Le coffre est plein, mais on doute de la serrure.</p></div></div></article><article class="card"><h3 class="card-title">Intel的意外来客</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>风水轮流转：英伟达的货停了，中国大厂转头敲Intel的门。不过目前只是说“想买”，还没掏钱。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La roue tourne : Nvidia suspend ses livraisons, et les géants chinois frappent chez Intel. Pour l&#x27;instant, ils disent « on en veut », sans avoir sorti le carnet de chèques." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La roue tourne : Nvidia suspend ses livraisons, et les géants chinois frappent chez Intel. Pour l&#x27;instant, ils disent « on en veut », sans avoir sorti le carnet de chèques.</p></div></div></article><article class="card"><h3 class="card-title">圣诞前的最后通牒</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>帝国品牌从拒绝一路拖到第五次报价，终于说“可以考虑推荐”。平安夜的礼物还没拆，丝带倒是系好了。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Après quatre refus, Imperial se dit enfin prêt à recommander la cinquième offre. Le cadeau est emballé, mais personne n&#x27;a encore signé la carte." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Après quatre refus, Imperial se dit enfin prêt à recommander la cinquième offre. Le cadeau est emballé, mais personne n&#x27;a encore signé la carte.</p></div></div></article><article class="card"><h3 class="card-title">停火不是和平</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>炮声约好过节暂停两天。这是日历上的括号，还不是句号。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Les canons s&#x27;accordent quarante-huit heures pour Noël. C&#x27;est une parenthèse dans le calendrier, pas un point final." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Les canons s&#x27;accordent quarante-huit heures pour Noël. C&#x27;est une parenthèse dans le calendrier, pas un point final.</p></div></div></article></div></section><section class="report-section"><h2>🎬 花絮 · À la légère</h2><div class="card-grid"><article class="card"><h3 class="card-title">24/25/26</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>网上疯传今年平安夜是千载难逢的“24/25/26”。辟谣结论：只是巧合，一百年前就有过。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le réveillon « 24/25/26 » fait le buzz comme une première historique. Raté : c&#x27;est une simple coïncidence, déjà vue il y a cent ans." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le réveillon « 24/25/26 » fait le buzz comme une première historique. Raté : c&#x27;est une simple coïncidence, déjà vue il y a cent ans.</p></div></div></article><article class="card"><h3 class="card-title">圣诞满月</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>今年最后一轮满月正好赶上平安夜，圣诞老人今晚算是自带路灯。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="La dernière pleine lune de l&#x27;année tombe le soir du réveillon : le Père Noël a l&#x27;éclairage offert." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>La dernière pleine lune de l&#x27;année tombe le soir du réveillon : le Père Noël a l&#x27;éclairage offert.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>得到加强：</strong> 上期对中方确认只有美联社标题和单一港媒，本期有更多媒体佐证。仍未看到商务部原文。
+- <strong>走势延续：</strong> 台股从上期盘中+1.5–1.8%扩大到收盘+2.06%。
+- <strong>新增信息：</strong> 特朗普对法案的具体反对理由，以及他倾向只限Blackwell。上期未提。
+- <strong>上期遗漏：</strong> 英伟达评级下调、Intel中国意向和帝国品牌竞购。上期称AI与公司动态没有够分量的消息，这一判断不准确。
+- <strong>仍待跟踪：</strong> 帝国品牌正式要约或延期公告、法案在1/1前后的结局、BIS“关联方规则”暂停能否顺延。
+- <strong>时间提醒：</strong> 美股今天19:00 CET提前收盘，明天休市。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (16)</summary><ol><li><a href="https://finance.yahoo.com/economy/policy/articles/trump-says-chip-export-bill-111200615.html" target="_blank" rel="noopener">Yahoo/WSJ: Trump on chip bill and trade war</a></li><li><a href="https://www.techtimes.com/articles/332970/20261224/trump-says-shield-only-nvidia-blackwell-chip-export-bill-would-bar-china-licenses-add-tracking.htm" target="_blank" rel="noopener">Tech Times: Trump says shield only Blackwell</a></li><li><a href="https://www.koreatimes.co.kr/world/20261224/after-nvidia-scandal-trump-must-sign-veto-or-ignore-ai-chip-export-restrictions" target="_blank" rel="noopener">Korea Times: sign, veto or ignore</a></li><li><a href="https://www.scmp.com/economy/article/3379213/china-confirms-6-month-us-trade-truce-extension-despite-tensions-over-chip-bill" target="_blank" rel="noopener">SCMP: China confirms extension</a></li><li><a href="https://www.france24.com/en/live-news/20261224-china-says-will-keep-talking-as-trade-truce-with-us-extended" target="_blank" rel="noopener">France24: China says will keep talking</a></li><li><a href="https://www.reputetoday.com/business/taiwan-shares-rebound-2-06-as-us-china-trade-truce-lifts-semiconductor-stocks/14158/" target="_blank" rel="noopener">Repute Today: Taiwan close</a></li><li><a href="https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html" target="_blank" rel="noopener">CNBC: S&amp;P cuts Nvidia</a></li><li><a href="https://live.euronext.com/en/financial-news/exclusive-intel-wins-major-china-ai-chip-commitments-nvidia-falters" target="_blank" rel="noopener">Euronext/Reuters: Intel China commitments</a></li><li><a href="https://investing.com/news/stock-market-news/imperial-brands-minded-to-recommend-fifth-altria-japan-tobacco-bid-shares-jump-5103700" target="_blank" rel="noopener">Investing.com: Imperial &quot;minded to recommend&quot;</a></li><li><a href="https://www.investing.com/news/stock-market-news/european-shares-gain-on-uschina-trade-truce-optimism-lower-oil-5103704" target="_blank" rel="noopener">Investing.com/Reuters: European shares</a></li><li><a href="https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes" target="_blank" rel="noopener">Al Jazeera: Christmas ceasefire</a></li><li><a href="https://www.aa.com.tr/en/russia-ukraine-war/zelenskyy-says-new-round-of-ukraine-peace-talks-in-abu-dhabi-possible-after-new-year/4164141" target="_blank" rel="noopener">Anadolu: Abu Dhabi talks</a></li><li><a href="https://www.cnbc.com/2026/12/24/oil-price-today-wti-brent-hormuz.html" target="_blank" rel="noopener">CNBC: oil</a></li><li><a href="https://www.fxstreet.com/news/silver-price-today-silver-rises-according-to-fxstreet-data-202612240930" target="_blank" rel="noopener">FXStreet: silver</a></li><li><a href="https://gsmglobalnews.com/article/d20261218-christmas2425261.html" target="_blank" rel="noopener">GSM Global News: 24/25/26</a></li><li><a href="https://www.youtube.com/shorts/RC5wAbsTnts" target="_blank" rel="noopener">YouTube: final full moon of 2026</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
