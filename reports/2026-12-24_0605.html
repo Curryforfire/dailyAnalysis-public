@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球财经简报</title>
+<style>
+:root {
+  color-scheme: light;
+  --page-plane: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --border-hairline: rgba(11,11,11,0.10);
+  --gridline: #e1e0d9;
+  --accent-blue-l: #2a78d6;
+  --accent-blue-d: #3987e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-plane: #0d0d0d;
+    --surface-1: #1a1a19;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --border-hairline: rgba(255,255,255,0.10);
+    --gridline: #2c2c2a;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page-plane);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+header.hero {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 24px;
+}
+header.hero h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.hero .subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; }
+.tldr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: color-mix(in srgb, var(--accent-blue-l) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-blue-l) 30%, transparent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+}
+@media (prefers-color-scheme: dark) {
+  .tldr { background: color-mix(in srgb, var(--accent-blue-d) 16%, transparent); border-color: color-mix(in srgb, var(--accent-blue-d) 40%, transparent); }
+}
+.tldr .tldr-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--accent-blue-l);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+@media (prefers-color-scheme: dark) { .tldr .tldr-badge { background: var(--accent-blue-d); } }
+
+section.report-section { margin-bottom: 28px; }
+section.report-section > h2 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gridline);
+}
+
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { margin-bottom: 6px; }
+
+.card-grid { display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-light, var(--gridline));
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .card { border-left-color: var(--accent-dark, var(--gridline)); }
+}
+.card-title { margin: 0 0 10px; font-size: 1rem; }
+.field-row { margin: 6px 0; font-size: 0.93rem; color: var(--text-secondary); }
+.field-row .field-label { color: var(--text-primary); font-weight: 600; margin-right: 6px; }
+.field-row strong { color: var(--text-primary); }
+.field-row a { color: var(--accent-blue-l); }
+@media (prefers-color-scheme: dark) { .field-row a { color: var(--accent-blue-d); } }
+
+.tag-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.tag-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--chip-light, var(--text-muted));
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .tag-chip { background: var(--chip-dark, var(--text-muted)); } }
+.tag-rationale { font-size: 0.9rem; color: var(--text-secondary); }
+
+.chain-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 10px; }
+.chain-node {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-light, var(--text-muted)) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--accent-light, var(--text-muted)) 35%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .chain-node { background: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 18%, var(--surface-1)); border-color: color-mix(in srgb, var(--accent-dark, var(--text-muted)) 45%, transparent); }
+}
+.chain-node-end { background: var(--accent-light, var(--text-muted)); color: #fff; border-color: transparent; }
+@media (prefers-color-scheme: dark) { .chain-node-end { background: var(--accent-dark, var(--text-muted)); } }
+.chain-arrow { color: var(--text-muted); font-weight: 700; }
+
+.bilingual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-bottom: 8px; }
+.bilingual-col { padding: 0 0 0 0; }
+.bilingual-col:first-child { border-right: 1px solid var(--gridline); padding-right: 20px; }
+.bilingual-col:last-child { padding-left: 0; }
+.bilingual-caption { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+.bilingual-col p { margin: 0; font-size: 0.93rem; }
+.fr-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.speak-btn {
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.speak-btn:hover { border-color: var(--accent-blue-l); color: var(--accent-blue-l); }
+.speak-btn.speaking { background: var(--accent-blue-l); border-color: var(--accent-blue-l); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .speak-btn:hover { border-color: var(--accent-blue-d); color: var(--accent-blue-d); }
+  .speak-btn.speaking { background: var(--accent-blue-d); border-color: var(--accent-blue-d); color: #fff; }
+}
+@media (max-width: 560px) {
+  .bilingual-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bilingual-col:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--gridline); padding-bottom: 10px; }
+}
+
+footer.report-footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--gridline); }
+.disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.sources { font-size: 0.8rem; color: var(--text-muted); }
+.sources summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
+.sources ol { padding-left: 1.2em; }
+.sources li { margin-bottom: 4px; }
+.sources a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="archive-nav"><a href="../archive.html">📚 历史简报归档</a></nav>
+  <header class="hero">
+    <h1>全球财经简报</h1>
+    <div class="subtitle">2026-12-24 06:05 CET &middot; 渲染于 2026-12-24 06:06</div>
+    <div class="tldr"><span class="tldr-badge">TLDR</span><span>北京确认贸易休战延至2027年7月10日，亚股多数走高，稀土股回落，芯片法案仍悬着</span></div>
+  </header>
+  <section class="report-section"><h2>📌 本时段要闻速览</h2><ul class="plain-list"><li><strong>北京回应：</strong> 美联社标题和香港 Dimsum Daily 均称，中国商务部确认休战延长六个月。我没看到商务部原文。</li><li><strong>亚股偏强：</strong> 台股涨约1.5–1.8%，日经涨约0.5%，KOSPI 涨约0.5–1.2%；恒指和上证基本走平。</li><li><strong>稀土回落：</strong> 报道称 Lynas 盘中最多跌4.8%，中国稀土资源科技跌5.8%。</li><li><strong>日银谈AI：</strong> 植田和男称，AI 是判断后续加息时点和节奏的关键因素之一。</li><li><strong>油价续软：</strong> 布油05:17 CET报$90.05，跌0.7%。</li><li><strong>人民币：</strong> 中间价报6.7040（前值6.7081，即小幅升值），仅见单一来源。</li></ul></section><section class="report-section"><h2>🔗 事件 → 关联分析</h2><div class="card-grid"><article class="card"><h3 class="card-title">北京确认休战延长</h3><p class="field-row"><span class="field-label">事件</span>** 美方12/23宣布休战由1/10延至2027/7/10，中方周四确认（美联社、Dimsum Daily）。稍早仍有媒体写“中方未确认”，应是发稿时点不同。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 亚洲股指、人民币、半导体、大豆等美国农产品、对华敞口大的工业和消费股。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#2a78d6;--chip-dark:#3987e5">已 Price in</span><span class="tag-rationale">（仅指“延期”本身）：中方12/17已表示将落实进一步延期，亚股今早的反应也温和。稀土、芯片的具体条款仍是变数。</span></p></article><article class="card"><h3 class="card-title">亚洲稀土股回吐反制溢价</h3><p class="field-row"><span class="field-label">事件</span>** 此前因中国考虑扩大稀土出口限制（路透报道）而上涨的个股，今天随休战回落。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 稀土矿商与磁材、汽车、国防、风电。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">：涨跌都由政治消息驱动。休战没有解决稀土争端，反制选项也未见撤回。</span></p></article><article class="card"><h3 class="card-title">日银：AI 进了加息考量</h3><p class="field-row"><span class="field-label">事件</span>** 植田周四在东京发言（日期按“加息至1.50%不到一周”推断）。他认为AI对通胀的影响可能是双向的，未给出下次加息信号。发言前美元/日元约161.80。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 日元、日本银行股、出口股、日债、全球套息交易。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">：AI影响利率路径是个慢变量，短期难定价。另有报道称160一线上次曾引发干预，汇率本身的风险更近。</span></p></article><article class="card"><h3 class="card-title">油价：供应担忧与缓和预期拉锯</h3><p class="field-row"><span class="field-label">事件</span>** 布油周三跌约3.5%后，亚洲时段在$89.94–90.62之间。特朗普称暂无再次打击伊朗的计划，但霍尔木兹油轮事件仍让供应担忧存在。另一来源的3月合约报$88.31。</p><p class="field-row"><span class="field-label">历史/逻辑关联板块</span>** 能源股、航空、航运、通胀敏感资产。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#d03b3b;--chip-dark:#e66767">情绪博弈 · 高风险</span><span class="tag-rationale">：节前流动性薄，一条地缘消息就能放大波动。</span></p><p class="field-row"><span class="field-label">其他</span>*</p><p>芯片法案未见新进展，签署或否决的期限约在1/1。*</p><p class="field-row"><span class="field-label">AI模型与算力、重要公司动态</span>本次搜索未发现够分量的新增消息。*</p><p class="field-row"><span class="field-label">贵金属波动有限</span>金价约$3,620–3,644，银价约$42，金银比约86。*</p></article></div></section><section class="report-section"><h2>⛓️ 联动链条分析 · Chaînes de corrélation</h2><div class="card-grid"><article class="card" style="--accent-light:#2a78d6;--accent-dark:#3987e5"><h3 class="card-title">休战确认链</h3><div class="chain-flow"><span class="chain-node">北京确认延期</span><span class="chain-arrow">→</span><span class="chain-node">短期禁运概率下降</span><span class="chain-arrow">→</span><span class="chain-node">稀土溢价回吐</span><span class="chain-arrow">→</span><span class="chain-node">断料担忧缓和</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">亚洲科技股喘息</span></div><p class="field-row"><span class="field-label">逻辑</span>双方都认了延期，短期内动用重手段的政治成本变高，这是推断。稀土股此前的涨幅押的是供应收紧，所以先回落。下游芯片和电子企业的断料风险随之下降。台股走强与此方向一致，但也可能来自美股科技股反弹和芯片法案的悬念，无法拆分。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">：美股正股还要在半日市里消化中方确认，成交清淡。</span></p></article><article class="card" style="--accent-light:#eb6834;--accent-dark:#d95926"><h3 class="card-title">AI 到日元链</h3><div class="chain-flow"><span class="chain-node">AI投资热潮</span><span class="chain-arrow">→</span><span class="chain-node">需求与物价上行</span><span class="chain-arrow">→</span><span class="chain-node">日银加息节奏生变</span><span class="chain-arrow">→</span><span class="chain-node">日元波动</span><span class="chain-arrow">→</span><span class="chain-node chain-node-end">套息仓位调整</span></div><p class="field-row"><span class="field-label">逻辑</span>芯片、电力和数据中心投资先推高需求，可能让日银加得更快。反过来，AI提升效率后也可能压低物价，让加息放慢。利差预期一变，日元随之波动，借日元买高收益资产的仓位就要调整。方向目前无法判断。</p><p class="field-row tag-row"><span class="tag-chip" style="--chip-light:#c98500;--chip-dark:#eda100">可能滞后</span><span class="tag-rationale">：植田只是提出框架，没有给时间表，后两跳还没发生。</span></p></article></div></section><section class="report-section"><h2>🌐 双语洞察 · Perspectives bilingues</h2><div class="card-grid"><article class="card"><h3 class="card-title">两边都点头了</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>昨晚还是美方单方面喊话，今早北京接了话。续约算是两个人都签了字，但稀土那一页还空着。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Hier soir, Washington parlait seul ; ce matin, Pékin a répondu. Le bail est renouvelé des deux côtés, mais la page sur les terres rares reste blanche." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Hier soir, Washington parlait seul ; ce matin, Pékin a répondu. Le bail est renouvelé des deux côtés, mais la page sur les terres rares reste blanche.</p></div></div></article><article class="card"><h3 class="card-title">同一条消息，两种心情</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>台股往上走，稀土股往下掉。同一张停战书，有人松了口气，有人丢了涨价故事。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Taipei monte, les terres rares descendent. Avec la même trêve, les uns respirent, les autres perdent leur belle histoire de pénurie." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Taipei monte, les terres rares descendent. Avec la même trêve, les uns respirent, les autres perdent leur belle histoire de pénurie.</p></div></div></article><article class="card"><h3 class="card-title">AI 进了央行的账本</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>以前聊AI是聊芯片和股价，现在日银行长拿它聊加息。机器人还没端茶倒水，先坐进了货币政策会议室。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="L&#x27;IA, on en parlait pour les puces et la Bourse ; voilà que le patron de la Banque du Japon en parle pour les taux. Elle n&#x27;apporte pas encore le café, mais elle s&#x27;invite déjà à la table monétaire." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>L&#x27;IA, on en parlait pour les puces et la Bourse ; voilà que le patron de la Banque du Japon en parle pour les taux. Elle n&#x27;apporte pas encore le café, mais elle s&#x27;invite déjà à la table monétaire.</p></div></div></article><article class="card"><h3 class="card-title">跌归跌，全年还是猛</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>油价这两天在退烧，可报道称布油今年仍涨了近55%，有望创2009年以来最大年度涨幅。体温降了一点，人还在发烧。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Le pétrole se calme depuis deux jours, mais le Brent afficherait encore près de 55 % de hausse sur l&#x27;année, du jamais-vu depuis 2009. La fièvre baisse, le patient reste chaud." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Le pétrole se calme depuis deux jours, mais le Brent afficherait encore près de 55 % de hausse sur l&#x27;année, du jamais-vu depuis 2009. La fièvre baisse, le patient reste chaud.</p></div></div></article><article class="card"><h3 class="card-title">圣诞薄冰</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>美股今天半日市，明天休市。冰面薄的时候，一颗小石子也能砸出大裂纹。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Demi-séance aujourd&#x27;hui à Wall Street, fermeture demain. Sur une glace aussi fine, le moindre caillou fait une grosse fissure." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Demi-séance aujourd&#x27;hui à Wall Street, fermeture demain. Sur une glace aussi fine, le moindre caillou fait une grosse fissure.</p></div></div></article></div></section><section class="report-section"><h2>🎬 花絮 · À la légère</h2><div class="card-grid"><article class="card"><h3 class="card-title">圣诞档冲纪录</h3><div class="bilingual-grid"><div class="bilingual-col"><div class="bilingual-caption">中文</div><p>Deadline 预计《复联：毁灭日》《沙丘3》和《勇敢者游戏》新作能把圣诞周末推到2.97亿美元以上的历史纪录。今年过节，最难抢的可能是电影院座位。</p></div><div class="bilingual-col"><div class="bilingual-caption fr-caption-row"><span>Français</span><button type="button" class="speak-btn" data-fr-text="Selon Deadline, « Doomsday », « Dune 3 » et le nouveau « Jumanji » pourraient porter le week-end de Noël à un record de plus de 297 millions de dollars. Cette année, le cadeau rare, c&#x27;est un fauteuil au cinéma." aria-label="朗读法语" title="朗读法语">🔊</button></div><p>Selon Deadline, « Doomsday », « Dune 3 » et le nouveau « Jumanji » pourraient porter le week-end de Noël à un record de plus de 297 millions de dollars. Cette année, le cadeau rare, c&#x27;est un fauteuil au cinéma.</p></div></div></article></div></section><section class="report-section"><h2>🔄 与上一期的变化</h2><p>- <strong>已有答案：</strong> 上期待跟踪的“北京对延期的表态”有了结果，中方确认延长。
+- <strong>部分应验：</strong> 上期判断亚洲市场尚未完整交易。今早反应偏正面但温和，稀土股回落，方向与“休战缓冲链”一致。
+- <strong>仍待跟踪：</strong> 北京对芯片法案的后续动作、特朗普签署或否决、口袋否决是否可行、BIS“关联方规则”暂停能否在1/10前顺延。
+- <strong>上期遗漏：</strong> 《纽约时报》12/22–23前后报道，伊朗无人机中发现英伟达 Jetson 模块。白宫AI顾问 David Sacks 称这类大众商品不属于先进芯片管制范围。这件事可能影响芯片法案的舆论，但影响多大还看不出来。
+- <strong>时间提醒：</strong> 美股今天19:00 CET提前收盘，明天休市。</p></section>
+  <footer class="report-footer">
+    <p class="disclaimer">本简报由AI基于公开信息自动生成，仅供研究参考，不构成投资建议。</p>
+    <details class="sources"><summary>信息来源 · Sources (15)</summary><ol><li><a href="https://www.local10.com/news/politics/2026/12/23/trump-administration-says-the-us-and-china-agree-to-extend-their-trade-truce-for-6-months/" target="_blank" rel="noopener">Local10/AP: China confirms six-month extension</a></li><li><a href="https://www.dimsumdaily.hk/china-confirms-six-month-extension-of-trade-truce-with-us-until-10th-july-2027/" target="_blank" rel="noopener">Dimsum Daily: China confirms extension</a></li><li><a href="https://abc.net.au/news/2026-12-24/us-says-china-trade-truce-extended-for-six-months/107534346" target="_blank" rel="noopener">ABC News: truce extension</a></li><li><a href="https://investing.com/news/stock-market-news/asia-stocks-gain-as-uschina-trade-truce-extension-lifts-sentiment-5103642" target="_blank" rel="noopener">Investing.com: Asia stocks on truce extension</a></li><li><a href="https://edgeconsultancykw.com/asia-market-wrap-24-december-2026/" target="_blank" rel="noopener">Edge Consultancy: Asia early session</a></li><li><a href="https://kuwaittimes.com/article/56095/business/asian-stocks-track-wall-street-higher-as-tech-rebounds/" target="_blank" rel="noopener">Kuwait Times: Asian stocks</a></li><li><a href="https://investinglive.com/central-banks/boj-gov-ueda-says-ai-is-now-a-key-factor-in-how-fast-the-boj-raises-rates/" target="_blank" rel="noopener">investingLive: Ueda on AI and rates</a></li><li><a href="https://edgeconsultancykw.com/oil-update-24-december-2026/" target="_blank" rel="noopener">Edge Consultancy: oil update</a></li><li><a href="https://business-standard.com/amp/markets/news/stock-market-live-december-24-nse-bse-sensex-today-nifty50-gift-nifty-carlsberg-india-ipo-listing-today-126122400079_1.html" target="_blank" rel="noopener">Business Standard: Brent in Asia trade</a></li><li><a href="https://web.matrixnews.in/news/gbadbltheqqne/chinese-yuan-midpoint-set-at-6-7040-per-us-dollar-on-dec-24" target="_blank" rel="noopener">Matrix News: yuan midpoint</a></li><li><a href="https://guardian-gold.com.au/market-updates/overnight-summary-precious-metals-prices-24-12-2026/" target="_blank" rel="noopener">Guardian Gold: precious metals</a></li><li><a href="https://www.kitco.com/" target="_blank" rel="noopener">Kitco: live prices</a></li><li><a href="https://www.investing.com/news/stock-market-news/nvidia-chips-found-in-iranian-drones-attacking-us-forces-nyt-reports-5101093" target="_blank" rel="noopener">Investing.com: Nvidia chips in Iranian drones</a></li><li><a href="https://www.benzinga.com/markets/tech/26/12/64397692/david-sacks-slams-misleading-nvidia-iran-drone-report-says-mass-market-jetson-chips-are-available-on-amazon-ebay-this-is-not-an-export-control-failure" target="_blank" rel="noopener">Benzinga: David Sacks response</a></li><li><a href="https://deadline.com/2026/12/box-office-doomsday-dune-3-jumanji-projection-1237257257/" target="_blank" rel="noopener">Deadline: Christmas box office</a></li></ol></details>
+  </footer>
+</div>
+<script>
+(function() {
+  var synth = window.speechSynthesis;
+  var currentBtn = null;
+
+  function pickFrenchVoice() {
+    if (!synth) return null;
+    var voices = synth.getVoices().filter(function(v) {
+      return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+    });
+    if (!voices.length) return null;
+    var femaleNames = /amelie|amélie|audrey|marie|celine|céline|julie|chantal|female|femme/i;
+    var preferred = voices.find(function(v) { return femaleNames.test(v.name); });
+    return preferred || voices[0];
+  }
+
+  function stopSpeaking() {
+    if (synth) synth.cancel();
+    if (currentBtn) {
+      currentBtn.classList.remove('speaking');
+      currentBtn.textContent = '🔊';
+    }
+    currentBtn = null;
+  }
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('.speak-btn') : null;
+    if (!btn) return;
+    if (!synth) {
+      alert('当前浏览器不支持语音朗读');
+      return;
+    }
+    if (currentBtn === btn) {
+      stopSpeaking();
+      return;
+    }
+    stopSpeaking();
+    var text = btn.getAttribute('data-fr-text') || '';
+    if (!text) return;
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fr-FR';
+    var voice = pickFrenchVoice();
+    if (voice) utter.voice = voice;
+    utter.rate = 0.95;
+    utter.pitch = 1.0;
+    utter.onend = stopSpeaking;
+    utter.onerror = stopSpeaking;
+    currentBtn = btn;
+    btn.classList.add('speaking');
+    btn.textContent = '⏸';
+    synth.speak(utter);
+  });
+})();
+</script>
+</body>
+</html>
